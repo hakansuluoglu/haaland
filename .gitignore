@@ -1,0 +1,73 @@
+# Depoya girmeyenler. Kullanici verisi listesi kurulum/ortak.sh'deki VERI
+# ve ONBELLEK listeleriyle ayni tutulur (yazilim/tests/test_kurulum.py
+# denetler); .dockerignore da ayni kaliplari tasir.
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# --- Ev: kullanici verisi (cihazlar, sirlar, ogrenilenler) ----------------
+# Ornekleri (*.ornek.json) izlenir; gercekleri bu makinede yasar.
+/ev/cihazlar.json
+/ev/odalar.json
+/ev/rutinler.json
+/ev/gizli.json
+/ev/gizli-yedek
+/ev/ogrenilen.json
+/ev/erisim.json
+/ev/erisim-gorulen.json
+/ev/kahve_profil.zip
+/ev/*.pem
+# Kayit sirasindaki yan dosyalar (X.yeni -> X, X.yedek, X.bozuk)
+/ev/*.yeni
+/ev/*.yedek
+/ev/*.bozuk
+/ev/rutinler.json.*
+/ev/gizli.json.*
+/ev/ogrenilen.json.*
+/ev/erisim*.json.*
+# Oda krokileri (her oda icin, ev/<oda>/): tarif <oda>-kroki-cihazlar.json,
+# ev/arac/kroki_ciz.py'nin urettigi <oda>-plan.svg ve <oda>-cihazlar.json,
+# onizlemeler <oda>-ustten.svg/.png. Ornek tarif izlenir:
+# ev/salon/salon-kroki-cihazlar.ornek.json.
+/ev/*/*-cihazlar.json
+/ev/*/*.svg
+/ev/*/*-ustten.png
+/ev/*/*-duvarlar.png
+/ev/*/*-plan.png
+/ev/*/ekran-taslagi.png
+!/ev/*/*.ornek.*
+# (ev/tests/veri/ altindaki fiksturler bu kaliplara uymaz, izlenir.)
+
+# --- Ses eklentisi: kullanici verisi ve indirilenler -----------------------
+/yazilim/ses-dugumu/cihaz.json
+/yazilim/ses-dugumu/secrets.yaml
+/yazilim/ses-dugumu/home-assistant-voice-pe/
+/yazilim/sohbet/hafiza.md
+/yazilim/sohbet/arsiv
+/yazilim/ses/silero_vad.onnx
+/yazilim/ses/onay_onbellek
+
+# --- iOS / Mac uygulamasi ---------------------------------------------------
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+/ios/Haaland/Config/Yerel.xcconfig
+
+# --- Ajan / yerel ayarlar ---------------------------------------------------
+# .claude/ kismen izlenir (CLAUDE.md, skills baglantisi); Claude Code'un
+# bu makineye ozel izinleri izlenmez.
+/.claude/settings.local.json
+# Docker Compose'un yerel eki (konum, kilit gibi evine ozel ayarlar).
+/compose.override.yaml
+
+# --- Diger -----------------------------------------------------------------
+.env
+*.log
+.DS_Store

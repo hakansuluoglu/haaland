@@ -1,0 +1,151 @@
+{
+  "salon_avize": {
+    "ad": "Salon avizesi",
+    "takma_adlar": ["avize", "büyük ışık"],
+    "oda": "salon",
+    "tur": "isik",
+    "surucu": "wiz",
+    "adres": "DOLDUR",
+    "mac": "DOLDUR"
+  },
+  "lambader": {
+    "ad": "Lambader",
+    "takma_adlar": ["köşe lambası"],
+    "oda": "salon",
+    "tur": "isik",
+    "simge": "lambader",
+    "surucu": "wiz",
+    "adres": "DOLDUR",
+    "mac": "DOLDUR"
+  },
+  "renkli_lamba": {
+    "ad": "Renkli lamba",
+    "takma_adlar": ["hue"],
+    "oda": "salon",
+    "tur": "isik",
+    "simge": "abajur",
+    "surucu": "hue",
+    "adres": "DOLDUR",
+    "kopru_kimligi": "DOLDUR",
+    "hue_tur": "light",
+    "hue_id": "DOLDUR"
+  },
+  "salon_isiklari": {
+    "ad": "Salon ışıkları",
+    "takma_adlar": [],
+    "oda": "salon",
+    "tur": "isik",
+    "surucu": "hue",
+    "adres": "DOLDUR",
+    "kopru_kimligi": "DOLDUR",
+    "hue_tur": "grouped_light",
+    "hue_id": "DOLDUR"
+  },
+  "gece_lambasi": {
+    "ad": "Gece lambası",
+    "takma_adlar": ["başucu lambası"],
+    "oda": "yatak",
+    "tur": "isik",
+    "simge": "abajur",
+    "surucu": "yeelight",
+    "adres": "DOLDUR"
+  },
+  "masa_lambasi": {
+    "ad": "Masa lambası",
+    "takma_adlar": [],
+    "oda": "calisma",
+    "tur": "isik",
+    "simge": "masalamba",
+    "surucu": "yeelight",
+    "adres": "DOLDUR"
+  },
+  "klima": {
+    "ad": "Klima",
+    "takma_adlar": [],
+    "oda": "salon",
+    "tur": "klima",
+    "surucu": "samsung_klima",
+    "adres": "DOLDUR",
+    "kroki": "klima"
+  },
+  "soundbar": {
+    "ad": "Soundbar",
+    "takma_adlar": ["hoparlör", "ses sistemi"],
+    "oda": "salon",
+    "tur": "soundbar",
+    "surucu": "cast",
+    "adres": "DOLDUR",
+    "ses_tavani": 40
+  },
+  "tv": {
+    "ad": "Televizyon",
+    "takma_adlar": ["tv", "televizyonu"],
+    "oda": "salon",
+    "tur": "tv",
+    "surucu": "webos",
+    "adres": "DOLDUR",
+    "mac": [],
+    "sabit_uygulamalar": ["YouTube", "Netflix"]
+  },
+  "yatak_tv": {
+    "ad": "Yatak odası TV'si",
+    "takma_adlar": [],
+    "oda": "yatak",
+    "tur": "tv",
+    "surucu": "smartthings",
+    "st_id": "DOLDUR"
+  },
+  "temizleyici_salon": {
+    "ad": "Salon hava temizleyici",
+    "takma_adlar": [],
+    "oda": "salon",
+    "tur": "temizleyici",
+    "surucu": "miio",
+    "adres": "DOLDUR",
+    "model": "zhimi.airp.meb1",
+    "token_adi": "miio_token_temizleyici_salon",
+    "kroki": "temizleyici_salon"
+  },
+  "temizleyici_yatak": {
+    "ad": "Yatak odası hava temizleyici",
+    "takma_adlar": [],
+    "oda": "yatak",
+    "tur": "temizleyici",
+    "surucu": "miio",
+    "adres": "DOLDUR",
+    "model": "zhimi.airp.meb1",
+    "token_adi": "miio_token_temizleyici_yatak"
+  },
+  "supurge": {
+    "ad": "Robot süpürge",
+    "takma_adlar": ["süpürge"],
+    "oda": "mutfak",
+    "tur": "supurge",
+    "surucu": "dreame",
+    "baglanti": "dreamehome",
+    "model": "dreame.vacuum.r2253b"
+  },
+  "kamera_salon": {
+    "ad": "Salon kamerası",
+    "takma_adlar": [],
+    "oda": "salon",
+    "tur": "kamera",
+    "surucu": "xiaomi_kamera",
+    "ozel": true,
+    "adres": "DOLDUR",
+    "model": "chuangmi.camera.061a03",
+    "did": "DOLDUR",
+    "bolge": "DOLDUR",
+    "token_adi": "miio_token_kamera_salon"
+  },
+  "kahve": {
+    "ad": "Kahve makinesi",
+    "takma_adlar": [],
+    "oda": "mutfak",
+    "tur": "kahve",
+    "surucu": "homeconnect_yerel",
+    "adres": "DOLDUR",
+    "mac": "DOLDUR",
+    "profil": "kahve_profil.zip"
+  }
+}

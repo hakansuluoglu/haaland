@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/hakansuluoglu/haaland/security/advisories/new
+    about: Do not open a public issue for a vulnerability. Use private vulnerability reporting.
+  - name: Security model
+    url: https://github.com/hakansuluoglu/haaland/blob/main/docs/security.md
+    about: The panel has no password by design. Read this before reporting that as a bug.

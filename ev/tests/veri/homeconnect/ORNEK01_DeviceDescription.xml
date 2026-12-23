@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test fiksturu: ELLE YAZILMIS SENTETIK Home Connect profili (uydurma model ORNEK01). Hicbir ureticinin dosyasindan kopyalanmadi; yalniz testlerin ve onizlemenin (ev/panel_demo.py) kullandigi ogeleri, ev/homeconnect_yerel/profil.py'nin okudugu bicimde tasir. UID numaralari ve anahtar adlari protokolun kimlikleridir (surucu bunlara dayanir); araliklar ve varsayilanlar bu proje icin secildi. Ayrinti: README.md (bu klasor). Deponun MIT lisansiyla dagitilir. -->
+<device xmlns="http://www.home-connect.com/schemas/DeviceDescription/20140417">
+  <description>
+    <type>CoffeeMaker</type>
+    <brand>ORNEK</brand>
+    <model>ORNEK01</model>
+    <version>1</version>
+    <revision>0</revision>
+  </description>
+  <statusList uid="0102" access="read" available="true">
+    <status uid="0205" refCID="01" refDID="00" access="read" available="true"/>
+    <status uid="0217" refCID="01" refDID="00" access="read" available="true" initValue="false"/>
+    <status uid="0228" refCID="03" refDID="80" access="read" available="true" enumerationType="0203" initValue="1"/>
+    <status uid="1000" refCID="03" refDID="80" access="read" available="true" enumerationType="100A"/>
+    <status uid="1003" refCID="02" refDID="81" access="read" available="true"/>
+    <status uid="1004" refCID="02" refDID="81" access="read" available="true"/>
+    <status uid="1007" refCID="14" refDID="82" access="read" available="true"/>
+    <status uid="1010" refCID="02" refDID="81" access="read" available="true"/>
+    <status uid="1011" refCID="02" refDID="81" access="read" available="true"/>
+    <status uid="1012" refCID="02" refDID="81" access="read" available="true"/>
+    <status uid="1013" refCID="02" refDID="81" access="read" available="true"/>
+    <status uid="1014" refCID="02" refDID="81" access="read" available="true"/>
+    <status uid="1015" refCID="02" refDID="81" access="read" available="true"/>
+    <status uid="1020" refCID="15" refDID="81" access="read" available="true"/>
+  </statusList>
+  <settingList uid="0103" access="readWrite" available="true">
+    <setting uid="020C" refCID="01" refDID="00" access="readWrite" available="true" initValue="false"/>
+    <setting uid="021B" refCID="03" refDID="80" access="readWrite" available="true" enumerationType="0204"/>
+    <setting uid="8038" refCID="03" refDID="80" access="readWrite" available="true" enumerationType="0225"/>
+    <setting uid="8039" refCID="05" refDID="8B" access="readWrite" available="true" min="0" max="30"/>
+    <setting uid="803A" refCID="A8" refDID="408D" access="readWrite" available="true" min="0" max="1"/>
+    <setting uid="803D" refCID="03" refDID="80" access="readWrite" available="true" enumerationType="0225"/>
+    <setting uid="803E" refCID="05" refDID="8B" access="readWrite" available="true" min="0" max="30"/>
+    <setting uid="803F" refCID="A8" refDID="408D" access="readWrite" available="true" min="0" max="1"/>
+    <setting uid="8042" refCID="03" refDID="80" access="readWrite" available="true" enumerationType="0225"/>
+    <setting uid="8043" refCID="05" refDID="8B" access="readWrite" available="true" min="0" max="30"/>
+    <setting uid="8044" refCID="A8" refDID="408D" access="readWrite" available="true" min="0" max="1"/>
+    <setting uid="8047" refCID="03" refDID="80" access="readWrite" available="true" enumerationType="0225"/>
+    <setting uid="8048" refCID="05" refDID="8B" access="readWrite" available="true" min="0" max="30"/>
+    <setting uid="8049" refCID="A8" refDID="408D" access="readWrite" available="true" min="0" max="1"/>
+  </settingList>
+  <eventList uid="0104">
+    <event uid="0015" refCID="03" refDID="80" enumerationType="0001" level="hint" handling="acknowledge"/>
+    <event uid="021C" refCID="03" refDID="80" enumerationType="0001" level="hint" handling="none"/>
+    <event uid="1201" refCID="03" refDID="80" enumerationType="0001" level="hint" handling="acknowledge"/>
+    <event uid="1203" refCID="03" refDID="80" enumerationType="0001" level="alert" handling="none"/>
+    <event uid="1204" refCID="03" refDID="80" enumerationType="0001" level="alert" handling="none"/>
+    <event uid="1207" refCID="03" refDID="80" enumerationType="0001" level="hint" handling="none"/>
+    <event uid="1214" refCID="03" refDID="80" enumerationType="0001" level="hint" handling="acknowledge"/>
+    <event uid="1229" refCID="03" refDID="80" enumerationType="0001" level="hint" handling="none"/>
+  </eventList>
+  <commandList uid="0105" access="writeOnly" available="true">
+    <command uid="0001" refCID="01" refDID="00" access="writeOnly" available="true"/>
+    <command uid="0006" refCID="15" refDID="81" access="writeOnly" available="true"/>
+    <command uid="0200" refCID="01" refDID="00" access="writeOnly" available="true"/>
+    <command uid="022B" refCID="01" refDID="00" access="writeOnly" available="true"/>
+    <command uid="0252" refCID="01" refDID="00" access="writeOnly" available="true"/>
+    <command uid="0263" refCID="01" refDID="00" access="writeOnly" available="true"/>
+  </commandList>
+  <optionList uid="0106" access="readWrite" available="true">
+    <option uid="021E" refCID="11" refDID="A0" access="read" min="0" max="100" default="0" available="true" liveUpdate="true"/>
+    <option uid="1401" refCID="03" refDID="80" access="readWrite" enumerationType="1006" default="60" available="true" liveUpdate="true"/>
+    <option uid="1402" refCID="14" refDID="81" access="readWrite" min="20" max="400" stepSize="5" default="100" available="true" liveUpdate="true"/>
+    <option uid="1403" refCID="03" refDID="80" access="readWrite" enumerationType="1007" min="30" max="90" default="70" available="true" liveUpdate="true"/>
+    <option uid="1405" refCID="01" refDID="00" access="readWrite" default="false" available="true" liveUpdate="true"/>
+    <option uid="1406" refCID="03" refDID="80" access="readWrite" enumerationType="1008" min="70" max="90" default="80" available="true" liveUpdate="true"/>
+    <option uid="140B" refCID="05" refDID="8B" access="readWrite" available="false" min="1" max="30" liveUpdate="true"/>
+    <option uid="1410" refCID="03" refDID="80" access="readWrite" enumerationType="1027" min="10" max="30" default="20" available="true" liveUpdate="true"/>
+    <option uid="141C" refCID="03" refDID="80" access="readWrite" enumerationType="1042" min="10" max="40" default="20" available="true" liveUpdate="true"/>
+    <option uid="8004" refCID="05" refDID="8B" access="read" available="true" liveUpdate="true"/>
+  </optionList>
+  <programGroup uid="0107" available="true">
+    <programGroup uid="8001" available="true">
+      <program uid="803C" available="true"/>
+      <program uid="8041" available="true"/>
+      <program uid="8046" available="true"/>
+      <program uid="804B" available="true"/>
+    </programGroup>
+    <programGroup uid="2000" available="true">
+      <program uid="2011" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="35" max="50" stepSize="5" default="40" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1410" default="20" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="140B" available="true" access="readWrite" liveUpdate="true"/>
+        <option refUID="021E" access="read" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="201B" available="true">
+        <option refUID="1401" default="100" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="60" max="80" stepSize="5" default="70" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1410" default="20" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2013" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="80" max="140" stepSize="20" default="120" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1410" default="20" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2021" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="160" max="240" stepSize="40" default="200" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1410" default="20" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2020" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="250" max="400" stepSize="50" default="300" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1410" default="20" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2014" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="140" max="260" stepSize="40" default="180" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1403" enumerationType="1007" min="60" max="80" default="70" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2015" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="200" max="350" stepSize="50" default="250" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1403" enumerationType="1007" min="70" max="90" default="80" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2016" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="160" max="280" stepSize="40" default="200" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1403" enumerationType="1017" min="30" max="70" default="50" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2017" available="true">
+        <option refUID="1402" min="100" max="250" stepSize="50" default="150" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2018" available="true">
+        <option refUID="1402" min="100" max="250" stepSize="50" default="150" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2019" available="true">
+        <option refUID="1402" min="100" max="300" stepSize="50" default="200" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1406" default="80" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+    </programGroup>
+    <programGroup uid="5000" available="true">
+      <program uid="2010" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="20" max="35" stepSize="5" default="25" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="2012" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="40" max="70" stepSize="10" default="50" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5010" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="40" max="60" stepSize="5" default="50" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5011" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="80" max="140" stepSize="20" default="100" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5012" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="80" max="120" stepSize="10" default="100" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5013" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="100" max="160" stepSize="20" default="120" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5014" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="100" max="160" stepSize="20" default="120" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5015" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="120" max="200" stepSize="20" default="160" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5016" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="40" max="60" stepSize="5" default="50" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5017" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="60" max="100" stepSize="10" default="80" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5018" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="100" max="160" stepSize="20" default="120" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5019" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="200" max="400" stepSize="50" default="300" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="501A" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="50" max="70" stepSize="5" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="501B" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="150" max="250" stepSize="50" default="200" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="501C" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="120" max="240" stepSize="40" default="160" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="501D" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="150" max="250" stepSize="50" default="200" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="501E" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="60" max="100" stepSize="10" default="80" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="501F" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="100" max="160" stepSize="20" default="140" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1405" default="false" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5020" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="160" max="280" stepSize="40" default="240" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5021" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="160" max="280" stepSize="40" default="240" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5022" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="1402" min="160" max="280" stepSize="40" default="240" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5023" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="141C" default="20" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5024" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="141C" default="20" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+      <program uid="5025" available="true">
+        <option refUID="1401" default="60" access="readWrite" available="true" liveUpdate="true"/>
+        <option refUID="141C" default="20" access="readWrite" available="true" liveUpdate="true"/>
+      </program>
+    </programGroup>
+    <programGroup uid="4000" available="true">
+      <program uid="4010" available="true"/>
+      <program uid="4011" available="true"/>
+      <program uid="4016" available="false" execution="none"/>
+      <program uid="4019" available="false" execution="none"/>
+      <program uid="4024" available="true"/>
+    </programGroup>
+  </programGroup>
+  <activeProgram uid="0100" access="read" validate="true" fullOptionSet="true"/>
+  <selectedProgram uid="0101" access="readWrite" validate="true" fullOptionSet="false"/>
+  <enumerationTypeList>
+    <enumerationType enid="0001" enumKey="BSH.Common.EnumType.EventPresentState">
+      <enumeration value="0"/>
+      <enumeration value="1"/>
+      <enumeration value="2"/>
+    </enumerationType>
+    <enumerationType enid="0203" enumKey="BSH.Common.EnumType.OperationState">
+      <enumeration value="0"/>
+      <enumeration value="1"/>
+      <enumeration value="2"/>
+      <enumeration value="3"/>
+      <enumeration value="4"/>
+      <enumeration value="6"/>
+      <enumeration value="7"/>
+      <enumeration value="8"/>
+    </enumerationType>
+    <enumerationType enid="0204" enumKey="BSH.Common.EnumType.PowerState">
+      <enumeration value="2"/>
+      <enumeration value="3"/>
+    </enumerationType>
+    <enumerationType enid="0225" enumKey="BSH.Common.EnumType.Favorite.Functionality">
+      <enumeration value="0"/>
+      <enumeration value="1"/>
+    </enumerationType>
+    <enumerationType enid="1006" enumKey="ConsumerProducts.CoffeeMaker.EnumType.BeanAmount">
+      <enumeration value="20"/>
+      <enumeration value="40"/>
+      <enumeration value="60"/>
+      <enumeration value="80"/>
+    </enumerationType>
+    <enumerationType enid="1007" enumKey="ConsumerProducts.CoffeeMaker.EnumType.CoffeeMilkRatio">
+      <enumeration value="30"/>
+      <enumeration value="40"/>
+      <enumeration value="50"/>
+      <enumeration value="60"/>
+      <enumeration value="65"/>
+      <enumeration value="70"/>
+      <enumeration value="75"/>
+      <enumeration value="80"/>
+      <enumeration value="85"/>
+      <enumeration value="90"/>
+    </enumerationType>
+    <enumerationType enid="1008" enumKey="ConsumerProducts.CoffeeMaker.EnumType.HotWaterTemperature">
+      <enumeration value="70"/>
+      <enumeration value="80"/>
+      <enumeration value="90"/>
+    </enumerationType>
+    <enumerationType enid="100A" enumKey="ConsumerProducts.CoffeeMaker.EnumType.ProcessPhase">
+      <enumeration value="0"/>
+      <enumeration value="2"/>
+      <enumeration value="4"/>
+      <enumeration value="6"/>
+      <enumeration value="8"/>
+      <enumeration value="11"/>
+      <enumeration value="13"/>
+    </enumerationType>
+    <enumerationType enid="1017" enumKey="ConsumerProducts.CoffeeMaker.EnumType.CoffeeMilkRatio" subsetOf="1007">
+      <enumeration value="30"/>
+      <enumeration value="40"/>
+      <enumeration value="50"/>
+      <enumeration value="60"/>
+      <enumeration value="70"/>
+    </enumerationType>
+    <enumerationType enid="1027" enumKey="ConsumerProducts.CoffeeMaker.EnumType.AromaSelect">
+      <enumeration value="10"/>
+      <enumeration value="20"/>
+      <enumeration value="30"/>
+    </enumerationType>
+    <enumerationType enid="1042" enumKey="ConsumerProducts.CoffeeMaker.EnumType.BeverageSize">
+      <enumeration value="10"/>
+      <enumeration value="20"/>
+      <enumeration value="30"/>
+      <enumeration value="40"/>
+    </enumerationType>
+  </enumerationTypeList>
+</device>

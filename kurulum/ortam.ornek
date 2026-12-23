@@ -1,0 +1,78 @@
+# /etc/haaland/ortam — Haaland servislerinin ortam degiskenleri.
+# Sahip root, kip 600. systemd okur; servisler bu dosyayi kendileri acamaz.
+# kur.sh ilk kurulumda bu ornekten olusturur; sonra ona dokunmaz.
+#
+# Bicim: AD=deger  (tirnak yok, `export` yok, satir sonu yorumu yok).
+# Burada yazan deger, birim dosyasindaki ayni adli varsayilani EZER.
+# Bir satiri acmak icin basindaki "# " isaretini sil. Aciklama HER ZAMAN ayri
+# satirda durur: `AD=deger` satirinin sonuna yazi eklenirse systemd onu
+# degerin parcasi sayar.
+#
+# ANAHTARLAR (yalniz ses eklentisi) bu dosyaya ELLE YAZILMAZ ve hicbir yere
+# yapistirilmaz. Kendi terminalinde (deger ekranda gorunmez):
+#     sudo /opt/haaland/app/kurulum/anahtar-gir.sh ANTHROPIC_API_KEY
+#     sudo /opt/haaland/app/kurulum/anahtar-gir.sh ELEVENLABS_API_KEY
+# Anahtarlar dosyada dursa da yalniz DINLEYICI servisinin ortamina girer
+# (ev birimi UnsetEnvironment ile disarida birakir).
+#
+# Degisiklikten sonra:  sudo systemctl restart haaland-ev  (ve/veya
+# haaland-dinleyici)
+
+# --- saat dilimi ---
+# kur.sh bu iki satiri bu makinenin ayariyla acar (timedatectl). Zamanli
+# rutinler EV_SAAT_DILIMI'ye, konusulan saat TZ'ye gore calisir.
+# TZ=Europe/Istanbul
+# EV_SAAT_DILIMI=Europe/Istanbul
+
+# --- ev sunucusu ---
+# Ev agina acik dinle (birimde varsayilan zaten bu). Yalniz bu makine icin:
+# EV_HOST=127.0.0.1
+# EV_PORT=8757
+# Izinli olmayan cihaz paneli hic acamasin (izin: ev.arac.erisim).
+# EV_ERISIM_KILIT=1
+# Yalniz evden kabul edilen eylemlerin (kahve) ag(lar)i. Bos = bu makinenin
+# /24'u. Ag /24'ten genisse ya da telefonlar baska alt agdaysa yaz; virgulle
+# birden cok ozel IPv4 agi. Gecersiz deger servisi durdurur (cikis kodu 2).
+# EV_LANI=192.168.0.0/22,10.0.0.0/24
+# Gunes dogusu/batisi ve hava icin konum (enlem,boylam).
+# EV_KONUM=41.01,28.98
+# Adres onarimini kapat (yalniz saglik yoklamasi kalir).
+# EV_ONARIM=0
+# Zamanlayiciyi kapat.
+# EV_ZAMANLAYICI=0
+
+# --- dinleyici (ses eklentisi) ---
+# SOHBET_MODEL=claude-haiku-5-5
+# SOHBET_GUNLUK_SINIR=300
+# Ayrintili izleme (yalniz sorun ararken; kayitlar buyur).
+# SES_AYIKLA=1
+# MUZIK_MODU=0
+# Ham ses kaydi klasoru: yalniz /var/lib/haaland altinda bir yer yazilabilir.
+# MUZIK_KAYIT=/var/lib/haaland/muzik-kayit
+# Konusmaci secimi (birimde acik). Kapatmak icin:
+# SES_STT_KONUSMACI=0
+# "Efendim?" (birimde sessiz). Yeniden soylesin diye:
+# SES_EFENDIM=1
+# Erken deneme (birimde KAPALI): ses dugumune soylenen ev komutunu cumle
+# sonunu beklemeden yakalar. Asil TV / yayin cumlenin bitmesini engellerken
+# ise yarar, ama TV'ye bakmaz: 3 sn'yi gecen her ses dugumu cumlesinde
+# calisir. Bulut STT ister (birimde zaten bulut); konusma 3 sn'yi gecince
+# an basina bir ek STT istegi (gunluk sayaca girer). Acmak icin:
+# SES_ERKEN_DENEME=1
+# Ses dugumu koparsa bu makinenin mikrofonuna gecis (hic baglanilamayan
+# dugumde zaten gecilmez; birimde PrivateDevices=yes ses aygitlarini da
+# gizler). Tamamen kapatmak icin:
+# SES_MIKROFON_YEDEGI=0
+# Uyaninca TV/soundbar kisma (birimde KAPALI: ses soundbar'dan cikarken
+# duyulan sesi kismiyor). Yalniz TV hoparloruyle denemek icin:
+# SES_UYANINCA_KIS=1
+# Kisma orani (hedef = ses x oran) ve cevaptan sonra geri alma beklemesi:
+# SES_KISMA_ORANI=0.35
+# SES_KISMA_BEKLEME_SN=6
+# Sureli tur kaydi (uyanma -> tur kapanisi arasi iki kanalli ses, olcum
+# icin; yazilim/README.md "Süreli tur kaydı"). Ilk iki satir BIRLIKTE acilir;
+# bitis zorunlu, en cok 31 gun sonrasi; sure dolunca kendiliginden durur.
+# SES_TUR_KAYIT=1
+# SES_TUR_KAYIT_BITIS=YYYY-MM-DDTHH:MM
+# SES_TUR_KAYIT_EN_COK=200
+# SES_TUR_KAYIT_EN_COK_MB=300

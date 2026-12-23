@@ -1,0 +1,12 @@
+# Testleri kosmak icin (calisma zamaninda gerekmez), SURUM SABITLI.
+#
+#   pip install -r requirements.txt -r requirements-test.txt
+#   python -m pytest ev/tests -q                   # ses eklentisi gerekmez
+#   pip install -r requirements-ses.txt            # ses testleri icin
+#   (cd yazilim && python -m pytest tests -q)
+colorama==0.4.6 ; sys_platform == 'win32'
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+pygments==2.20.0
+pytest==9.1.1

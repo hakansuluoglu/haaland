@@ -1,0 +1,13 @@
+// Ornek yerel ayar. Kullanmak icin:
+//
+//   cp Yerel.ornek.xcconfig Yerel.xcconfig
+//
+// sonra iki satiri kendi degerlerinle doldur. Yerel.xcconfig depoya girmez.
+//
+// HAALAND_BUNDLE_ID: senin hesabinda benzersiz, ters alan adi bicimi.
+//   Uzanti otomatik olarak <bu kimlik>.CanliEtkinlik olur.
+// DEVELOPMENT_TEAM: Apple Developer Team ID (10 karakter). Xcode >
+//   Settings > Accounts'ta ya da developer.apple.com > Membership'te yazar.
+
+HAALAND_BUNDLE_ID = com.example.haaland
+DEVELOPMENT_TEAM = ABCDE12345

@@ -1,0 +1,108 @@
+# Haaland dinleyici (ses eklentisi): ses dugumune (Home Assistant Voice PE,
+# ESPHome API) baglanir; STT/TTS ElevenLabs, sohbet Claude, ev komutlari ev
+# sunucusu uzerinden. Anahtarlar YALNIZ bu servisin ortamina girer
+# (/etc/haaland/ortam, kip 600; kurulum/anahtar-gir.sh).
+# Kuran: sudo kurulum/kur.sh --ses
+# Baslatmak: sudo systemctl enable --now haaland-dinleyici
+#
+# ONEMLI: ses dugumu ayni anda TEK dinleyiciyle calisir. Baska bir
+# makinede (ornegin dizustunde `./haaland baslat`) dinleyici calisiyorsa
+# once onu durdur.
+
+[Unit]
+Description=Haaland dinleyici (ses dugumu + sohbet + ev)
+Documentation=https://github.com/hakansuluoglu/haaland
+After=network-online.target haaland-ev.service
+Wants=network-online.target haaland-ev.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=haaland
+Group=haaland
+WorkingDirectory=/opt/haaland/app/yazilim
+Environment=SES_STT=bulut
+Environment=SES_TTS=bulut
+Environment=EV_PORT=8757
+Environment=SOHBET_ZAMANASIMI_SN=90
+# Arka plana uyarlanan konusma esigi (ses/gurultu.py): klima / hava
+# temizleyici ugultusunda cumle daha cabuk kapanir; sakin odada davranis
+# aynidir. Kapatmak icin /etc/haaland/ortam'a SES_UYARLAMALI_ESIK=0 yaz.
+Environment=SES_UYARLAMALI_ESIK=1
+# Konusmaci secimi (ses/stt.py): arka planda konusmali yayin varken dokumden
+# yalniz mikrofona en guclu gelen konusmacinin sozu alinir (ayni tek STT
+# istegi, diarize=true). Kapatmak icin ortam dosyasina SES_STT_KONUSMACI=0.
+Environment=SES_STT_KONUSMACI=1
+# "Efendim?" sessiz: arka planda yayin varken reddedilen her cumleye
+# "Efendim?" denmez (dugum kendi sesinden sonra mikrofonu kisip sonraki sozu
+# zor duyuyordu); dinleme ayni surelerle surer. Acmak icin SES_EFENDIM=1.
+Environment=SES_EFENDIM=0
+# Uyaninca TV/soundbar kisma (SES_UYANINCA_KIS) burada ACILMAZ: ses
+# soundbar'dan (HDMI ARC) cikiyorsa TV'yi kismak duyulan sesi kismaz.
+# Ayrinti: yazilim/README.md; TV hoparloruyle denemek icin SES_UYANINCA_KIS=1.
+# Erken deneme (SES_ERKEN_DENEME) da burada ACILMAZ: asil TV / yayin cumle
+# sonunu geciktirirken ise yarar ama TV'ye bakmaz; 3 sn'yi gecen her ses
+# dugumu cumlesinde konusmanin ilk 3 / 4,5 / 6 sn'si arka planda yaziya
+# dokulur; ev komutu eslesirse beklemeden calisir. Her deneme ek bir ucretli
+# bulut STT istegidir (gunluk sayaca girer) ve yanlis duyulup eslesen bir
+# parca yanlis komutu calistirabilir. Acmak icin ortam dosyasina
+# SES_ERKEN_DENEME=1; ayrinti: yazilim/README.md.
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=HOME=/var/lib/haaland
+Environment=XDG_STATE_HOME=/var/lib/haaland/.local/state
+# Saat dilimi (TZ) ortam dosyasinda: Haaland'in soyledigi saat, gunluk bulut
+# sayaci ve konusma arsivinin gun siniri ona gore.
+EnvironmentFile=/etc/haaland/ortam
+# Duyulan her cumleyi wav olarak kaydeden ayiklama kipi servisten hic acilmaz.
+UnsetEnvironment=SES_AYIKLA_KAYIT
+# Dinleyici ev araclarinin tanimini ACILISTA bir kez ev sunucusundan alir;
+# After= portun acilmasini beklemez. En cok 60 sn bekler, sure dolarsa yine
+# baslar (Claude ev araci olmadan calisir; kayitta "ev sunucusu kapali" yazar).
+ExecStartPre=/opt/haaland/app/yazilim/.venv/bin/python /opt/haaland/app/kurulum/port_bekle.py 60
+ExecStart=/opt/haaland/app/yazilim/.venv/bin/python -m ses.dinleyici --kaynak ag --sohbet --ev
+# Dinleyici ayar/anahtar eksikken 78 (EX_CONFIG) ile cikar: yeniden
+# baslatmak fayda etmez, o yuzden 78'de yeniden BASLATILMAZ ve birim
+# "failed" gorunur (nedeni: ./haaland kayit dinleyici). Diger hatalarda
+# (ag, gecici ariza) 5 sn sonra yeniden baslar.
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=78
+# Kapanirken muzik modu lambalari eski haline dondurur (en cok ~7 sn).
+TimeoutStopSec=30
+
+StateDirectory=haaland
+StateDirectoryMode=0750
+
+# Yetki gerekmez: ses dugumune TCP 6053, klip sunucusu icin rastgele yuksek
+# kapi, muzik modunda lambalara UDP/TCP.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# Hoparlor / mikrofon ses dugumunde; bu makinenin ses aygitlari kullanilmaz.
+# Bu makineye USB hoparlor takip ondan calmak istersen bu satiri kaldir.
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+UMask=0077
+# AF_NETLINK: zeroconf/ifaddr ag arayuzlerini netlink ile sayar.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+# sohbet/: hafiza.md + arsiv/ ; ses/: onay_onbellek/ (hazir cumle mp3'leri),
+# silero_vad.onnx (ses/vad.py'deki komutla indirilir).
+ReadWritePaths=/opt/haaland/app/yazilim/sohbet /opt/haaland/app/yazilim/ses
+
+[Install]
+WantedBy=multi-user.target

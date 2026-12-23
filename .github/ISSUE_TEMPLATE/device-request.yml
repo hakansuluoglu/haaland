@@ -1,0 +1,80 @@
+name: Device request
+description: Ask for support for a device that no driver controls, or report how a driver behaves on a model that was never tried.
+labels: ["device"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [supported devices](https://github.com/hakansuluoglu/haaland/blob/main/docs/supported-devices.md) first. Haaland has no hub and no generic protocol layer: each brand needs a driver that someone writes and someone with the device tests. A request with protocol information, or with an offer to test, is far more likely to lead to a driver.
+
+        If you want to write the driver yourself, with or without a coding agent, the [writing-device-drivers skill](https://github.com/hakansuluoglu/haaland/blob/main/skills/writing-device-drivers/SKILL.md) is the guide.
+
+        **No personal data:** no IP or MAC addresses, serial numbers, tokens, account names or captures from your device.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this
+      options:
+        - A device with no driver
+        - A new model for an existing driver
+        - A report from real hardware for an existing driver
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Brand and model
+      description: The model number on the label or in the vendor's app. For Xiaomi and Dreame also the model string (for example `zhimi.airp.meb1`).
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Device type
+      options:
+        - Light
+        - Plug or switch
+        - TV
+        - Speaker or soundbar
+        - Air conditioner or heating
+        - Air purifier
+        - Robot vacuum
+        - Camera
+        - Kitchen appliance
+        - Sensor
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: control
+    attributes:
+      label: How it can be controlled
+      description: |
+        What you know about its control path. Local or cloud only? Which phone app? Is there an official API, a documented local protocol, or an open-source project that already talks to it (name it and its licence)? Does the device need an account?
+    validations:
+      required: true
+  - type: textarea
+    id: actions
+    attributes:
+      label: What should work
+      description: The actions you want (on, off, brightness, ...) and the values you want to read.
+  - type: textarea
+    id: report
+    attributes:
+      label: For a hardware report, what you ran and what happened
+      description: Driver name, the actions you tried, what worked and what did not, the error text. Say whether the device was really observed doing it.
+      render: text
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help
+      options:
+        - label: I own the device and can test a driver against it.
+        - label: I can write the driver.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This request contains no real address, serial number, token or capture from my device.
+          required: true

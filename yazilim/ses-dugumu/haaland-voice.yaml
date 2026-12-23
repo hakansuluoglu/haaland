@@ -1,0 +1,46 @@
+# Haaland ses dugumu — resmi Home Assistant Voice PE YAML'inin ustune ince
+# bir katman. Home Assistant gerekmez: dinleyici (yazilim/ses/dinleyici.py)
+# cihaza ESPHome yerel API'siyle (port 6053) dogrudan baglanir.
+#
+# Derleme (ayrinti: yazilim/README.md, "Ses dugumu"):
+#   git clone --branch 26.6.0 https://github.com/esphome/home-assistant-voice-pe.git
+#   cp haaland-voice.yaml secrets.yaml home-assistant-voice-pe/
+#   cd home-assistant-voice-pe && esphome run haaland-voice.yaml
+# Bu dosya resmi depodaki home-assistant-voice.yaml'i !include eder; goreli
+# yollar oradan cozuldugu icin derleme o klasorde yapilir.
+#
+# secrets.yaml (depoya GIRMEZ; ornek README'de):
+#   api_anahtari: 32 baytlik base64 anahtar — cihaz.json'daki "anahtar" ile ayni
+#   wifi_ssid / wifi_sifre: ev Wi-Fi'i
+packages:
+  home_assistant_voice: !include home-assistant-voice.yaml
+
+esphome:
+  name: haaland-ses
+  friendly_name: Haaland Ses
+  name_add_mac_suffix: false
+
+api:
+  encryption:
+    key: !secret api_anahtari
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_sifre
+
+# Dinleyici bu anahtari acinca cihaz mikrofonu uyanma sozcugu beklemeden
+# surekli akitir. Kullanildigi yerler: soz kesmeden ya da soruyla biten
+# cevaptan sonra uyandirmasiz devam turu, muzik modu (lambalar muzige gore)
+# ve SES_UYANDIRMA=metin (uyanma sozcugunu cihaz yerine dinleyici yazidan
+# yakalar). Bu anahtar yoksa bunlar calismaz; temel sohbet yine calisir.
+switch:
+  - platform: template
+    name: "Surekli Dinleme"
+    id: surekli_dinleme
+    icon: mdi:ear-hearing
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - voice_assistant.start_continuous:
+    turn_off_action:
+      - voice_assistant.stop:

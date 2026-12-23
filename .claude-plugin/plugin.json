@@ -1,0 +1,19 @@
+{
+  "name": "haaland",
+  "version": "0.1.0",
+  "description": "Skills that let a coding agent set up Haaland, a self-hosted smart-home server, in a home: install it, add devices, write drivers, draw floor plans, adapt the panel and add voice.",
+  "author": {
+    "name": "The Haaland Authors",
+    "url": "https://github.com/hakansuluoglu/haaland"
+  },
+  "homepage": "https://github.com/hakansuluoglu/haaland",
+  "repository": "https://github.com/hakansuluoglu/haaland",
+  "license": "MIT",
+  "keywords": [
+    "smart-home",
+    "home-automation",
+    "self-hosted",
+    "skills"
+  ],
+  "icon": "./logo/haaland-icon-1024.png"
+}

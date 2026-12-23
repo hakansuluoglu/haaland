@@ -1,0 +1,6 @@
+{
+  "salon": {"ad": "Salon", "sira": 1},
+  "mutfak": {"ad": "Mutfak", "sira": 2},
+  "yatak": {"ad": "Yatak odası", "sira": 3},
+  "calisma": {"ad": "Çalışma odası", "sira": 4}
+}

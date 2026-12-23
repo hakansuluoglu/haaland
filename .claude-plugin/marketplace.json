@@ -1,0 +1,18 @@
+{
+  "name": "haaland",
+  "owner": {
+    "name": "The Haaland Authors"
+  },
+  "metadata": {
+    "description": "The Haaland smart-home server's own agent skills."
+  },
+  "plugins": [
+    {
+      "name": "haaland",
+      "source": "./",
+      "description": "Skills that let a coding agent set up Haaland, a self-hosted smart-home server, in a home: install it, add devices, write drivers, draw floor plans, adapt the panel and add voice.",
+      "homepage": "https://github.com/hakansuluoglu/haaland",
+      "license": "MIT"
+    }
+  ]
+}

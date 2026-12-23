@@ -1,0 +1,88 @@
+# Haaland ev sunucusu (panel + ev cihazlari, port 8757).
+# Kuran: kurulum/kur.sh (bu dosyayi /etc/systemd/system/ altina koyar).
+# Baslatmak:  sudo systemctl enable --now haaland-ev
+# Durum:      /opt/haaland/app/haaland durum      Kayit: ./haaland kayit ev
+# Mac/Linux'ta systemd'siz karsiligi: `./haaland baslat ev`
+# (yazilim/arac/servis.py varsayilan_servisler ile ayni komut ve ortam;
+# yazilim/tests/test_kurulum.py ikisini karsilastirir).
+
+[Unit]
+Description=Haaland ev sunucusu (panel + ev cihazlari)
+Documentation=https://github.com/hakansuluoglu/haaland
+After=network-online.target
+Wants=network-online.target
+# Port doluyken / ayar bozukken sonsuz dongude denemesin: 5 dakikada en cok 5.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=haaland
+Group=haaland
+WorkingDirectory=/opt/haaland/app
+# Varsayilanlar burada; /etc/haaland/ortam (kip 600) AYNI adli degiskeni EZER.
+# Panel ev agina acik dinler (sifre yok; erisim duzeyleri: ev/README.md).
+Environment=EV_HOST=0.0.0.0
+Environment=EV_PORT=8757
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=HOME=/var/lib/haaland
+Environment=XDG_STATE_HOME=/var/lib/haaland/.local/state
+# Saat dilimi (TZ, EV_SAAT_DILIMI) ortam dosyasinda: kur.sh onu bu makinenin
+# ayarindan yazar; zamanli rutinler ve "N dakika sonra kapat" ona gore calisir.
+EnvironmentFile=/etc/haaland/ortam
+# Bulut anahtarlari yalniz dinleyicinin isidir (servis.py YASAK_ORTAM kurali):
+# ortam dosyasinda dursa da bu servisin ortamina GIRMEZ.
+UnsetEnvironment=ELEVENLABS_API_KEY ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN SES_AYIKLA SES_AYIKLA_KAYIT
+ExecStart=/opt/haaland/app/yazilim/.venv/bin/python -m ev.sunucu
+Restart=on-failure
+RestartSec=5
+# 2: kayit dosyasi (ev/cihazlar.json, ev/gizli.json) ya da EV_LANI bozuk —
+# yeniden denemek fayda etmez; birim "failed" gorunur, nedeni kayitta.
+RestartPreventExitStatus=2
+TimeoutStopSec=20
+
+# --- durum ---
+# /var/lib/haaland: servis kullanicisinin evi (klima sertifikasi
+# ~/.config/ev/ac14k_m.pem, zamanlayici ve arac ozetleri
+# ~/.local/state/haaland).
+StateDirectory=haaland
+StateDirectoryMode=0750
+
+# --- sertlestirme ---
+# Yetki (capability) GEREKMEZ: komsu (ARP) tablosu `ip -4 neigh show` ile
+# yetkisiz okunur (/proc/net/arp da herkese acik); UDP yayini (WiZ/Yeelight
+# kesfi, Wake-on-LAN sihirli paketi) ve 9 numarali kapiya supurme siradan
+# UDP soketidir (SO_BROADCAST yetki istemez); ham soket (SOCK_RAW) kodda
+# yok; dinlenen kapi 1024'un ustunde.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+UMask=0077
+# AF_NETLINK: `ip neigh` / `ip route` (komsu tablosu, ag gecidi) netlink ister.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+# Kod salt okunur; yazilan tek yer ev/ (gizli.json — bulut oturumlari
+# yenilenir, ogrenilen.json, erisim*.json, rutinler.json; hepsi "gecici dosya
+# + yer degistir" ile yazildigi icin dosya degil KLASOR yazilabilir olmali).
+ReadWritePaths=/opt/haaland/app/ev
+# Bilerek EKLENMEDI (denenmeden riskli): ProcSubset/ProtectProc (/proc/net/arp
+# yedegi okunur), MemoryDenyWriteExecute (cffi), SystemCallFilter,
+# IPAddressDeny.
+
+[Install]
+WantedBy=multi-user.target

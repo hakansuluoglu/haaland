@@ -1,0 +1,64 @@
+# Docker imajina girmeyenler. Kullanici verisi kaliplari kurulum/ortak.sh'deki
+# VERI ve ONBELLEK listeleriyle ayni (yazilim/tests/test_kurulum.py denetler):
+# sirlar ve cihaz kayitlari imaja asla kopyalanmaz; kapsayici onlari
+# compose.yaml'daki ./ev baglamasindan okur.
+
+# .github, .gitignore ve .dockerignore imajda kalir: kurulum testleri
+# onlari okur (kucuk, sir icermez). LICENSE ve THIRD-PARTY-NOTICES.md
+# (Apache-2.0 metni dahil) de kalir (imaj dagitilirsa lisanslar yaninda olsun).
+.git
+ios
+logo
+# Sunucunun ve testlerin okumadigi belgeler ve ajan dosyalari.
+docs
+skills
+.claude
+.agents
+.claude-plugin
+AGENTS.md
+CONTRIBUTING.md
+# Docker Compose eki: evine ozel yerel ayarlar (konum, kilit).
+compose.override.yaml
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.venv
+**/.DS_Store
+.env
+*.log
+
+# Ev: kullanici verisi ve kayit yan dosyalari
+ev/cihazlar.json
+ev/odalar.json
+ev/rutinler.json
+ev/gizli.json
+ev/gizli-yedek
+ev/ogrenilen.json
+ev/erisim.json
+ev/erisim-gorulen.json
+ev/kahve_profil.zip
+ev/*.pem
+ev/*.yeni
+ev/*.yedek
+ev/*.bozuk
+ev/rutinler.json.*
+ev/gizli.json.*
+ev/ogrenilen.json.*
+ev/erisim*.json.*
+ev/*/*-cihazlar.json
+ev/*/*-plan.svg
+ev/*/*.svg
+ev/*/*-ustten.png
+ev/*/*-duvarlar.png
+ev/*/*-plan.png
+ev/*/ekran-taslagi.png
+!ev/*/*.ornek.*
+
+# Ses eklentisi: kullanici verisi ve indirilenler
+yazilim/ses-dugumu/cihaz.json
+yazilim/ses-dugumu/secrets.yaml
+yazilim/ses-dugumu/home-assistant-voice-pe
+yazilim/sohbet/hafiza.md
+yazilim/sohbet/arsiv
+yazilim/ses/silero_vad.onnx
+yazilim/ses/onay_onbellek

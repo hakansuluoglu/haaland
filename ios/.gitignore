@@ -1,0 +1,13 @@
+# Build products
+.build/
+.swiftpm/
+DerivedData/
+build/
+
+# Per-user Xcode state
+xcuserdata/
+*.xcuserstate
+**/*.xcodeproj/project.xcworkspace/
+
+# Your own bundle id and team (copy of Config/Yerel.ornek.xcconfig)
+Haaland/Config/Yerel.xcconfig

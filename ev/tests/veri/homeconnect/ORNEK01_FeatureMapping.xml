@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test fiksturu: ELLE YAZILMIS SENTETIK Home Connect profili (uydurma model ORNEK01). Hicbir ureticinin dosyasindan kopyalanmadi; yalniz testlerin ve onizlemenin (ev/panel_demo.py) kullandigi ogeleri, ev/homeconnect_yerel/profil.py'nin okudugu bicimde tasir. UID numaralari ve anahtar adlari protokolun kimlikleridir (surucu bunlara dayanir); araliklar ve varsayilanlar bu proje icin secildi. Ayrinti: README.md (bu klasor). Deponun MIT lisansiyla dagitilir. -->
+<featureMappingFile xmlns="http://www.home-connect.com/schemas/FeatureMapping/20140417" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <!-- Indirilen profillerde DeviceDescription'a bir xi:include olur; cozulemezse yerine <error> kalir. Ayristirici bunu hata listesine karistirmamali. -->
+  <xi:include href="ORNEK01_DeviceDescription.xml" parse="xml">
+    <xi:fallback>
+      <error>xinclude hatasi: ORNEK01_DeviceDescription.xml bulunamadi</error>
+    </xi:fallback>
+  </xi:include>
+  <featureDescription>
+    <feature refUID="0200">BSH.Common.Command.AbortProgram</feature>
+    <feature refUID="0006">BSH.Common.Command.AcknowledgeEvent</feature>
+    <feature refUID="0252">BSH.Common.Command.AllowSoftwareDownload</feature>
+    <feature refUID="0263">BSH.Common.Command.AllowSoftwareUpdate</feature>
+    <feature refUID="022B">BSH.Common.Command.DeactivateRemoteControlStart</feature>
+    <feature refUID="0001">BSH.Common.Command.DeactivateWiFi</feature>
+    <feature refUID="021C">BSH.Common.Event.ProgramFinished</feature>
+    <feature refUID="0015">BSH.Common.Event.SoftwareUpdateAvailable</feature>
+    <feature refUID="8004">BSH.Common.Option.ProgramName</feature>
+    <feature refUID="021E">BSH.Common.Option.ProgramProgress</feature>
+    <feature refUID="803C">BSH.Common.Program.Favorite.001</feature>
+    <feature refUID="8041">BSH.Common.Program.Favorite.002</feature>
+    <feature refUID="8046">BSH.Common.Program.Favorite.003</feature>
+    <feature refUID="804B">BSH.Common.Program.Favorite.004</feature>
+    <feature refUID="8001">BSH.Common.ProgramGroup.Favorites</feature>
+    <feature refUID="0100">BSH.Common.Root.ActiveProgram</feature>
+    <feature refUID="0105">BSH.Common.Root.CommandList</feature>
+    <feature refUID="0104">BSH.Common.Root.EventList</feature>
+    <feature refUID="0106">BSH.Common.Root.OptionList</feature>
+    <feature refUID="0107">BSH.Common.Root.ProgramGroup</feature>
+    <feature refUID="0101">BSH.Common.Root.SelectedProgram</feature>
+    <feature refUID="0103">BSH.Common.Root.SettingList</feature>
+    <feature refUID="0102">BSH.Common.Root.StatusList</feature>
+    <feature refUID="020C">BSH.Common.Setting.ChildLock</feature>
+    <feature refUID="8038">BSH.Common.Setting.Favorite.001.Functionality</feature>
+    <feature refUID="8039">BSH.Common.Setting.Favorite.001.Name</feature>
+    <feature refUID="803A">BSH.Common.Setting.Favorite.001.Program</feature>
+    <feature refUID="803D">BSH.Common.Setting.Favorite.002.Functionality</feature>
+    <feature refUID="803E">BSH.Common.Setting.Favorite.002.Name</feature>
+    <feature refUID="803F">BSH.Common.Setting.Favorite.002.Program</feature>
+    <feature refUID="8042">BSH.Common.Setting.Favorite.003.Functionality</feature>
+    <feature refUID="8043">BSH.Common.Setting.Favorite.003.Name</feature>
+    <feature refUID="8044">BSH.Common.Setting.Favorite.003.Program</feature>
+    <feature refUID="8047">BSH.Common.Setting.Favorite.004.Functionality</feature>
+    <feature refUID="8048">BSH.Common.Setting.Favorite.004.Name</feature>
+    <feature refUID="8049">BSH.Common.Setting.Favorite.004.Program</feature>
+    <feature refUID="021B">BSH.Common.Setting.PowerState</feature>
+    <feature refUID="0217">BSH.Common.Status.LocalControlActive</feature>
+    <feature refUID="0228">BSH.Common.Status.OperationState</feature>
+    <feature refUID="0205">BSH.Common.Status.RemoteControlStartAllowed</feature>
+    <feature refUID="1214">ConsumerProducts.CoffeeMaker.Event.BeanContainerEmpty</feature>
+    <feature refUID="1207">ConsumerProducts.CoffeeMaker.Event.DripTrayFull</feature>
+    <feature refUID="1229">ConsumerProducts.CoffeeMaker.Event.PomaceCaveFull</feature>
+    <feature refUID="1203">ConsumerProducts.CoffeeMaker.Event.WaterTankEmpty</feature>
+    <feature refUID="1201">ConsumerProducts.CoffeeMaker.Event.WaterTankNearlyEmpty</feature>
+    <feature refUID="1204">ConsumerProducts.CoffeeMaker.Event.WaterTankNotInserted</feature>
+    <feature refUID="1410">ConsumerProducts.CoffeeMaker.Option.AromaSelect</feature>
+    <feature refUID="1401">ConsumerProducts.CoffeeMaker.Option.BeanAmount</feature>
+    <feature refUID="141C">ConsumerProducts.CoffeeMaker.Option.BeverageSize</feature>
+    <feature refUID="1403">ConsumerProducts.CoffeeMaker.Option.CoffeeMilkRatio</feature>
+    <feature refUID="140B">ConsumerProducts.CoffeeMaker.Option.DisplayName</feature>
+    <feature refUID="1402">ConsumerProducts.CoffeeMaker.Option.FillQuantity</feature>
+    <feature refUID="1406">ConsumerProducts.CoffeeMaker.Option.HotWaterTemperature</feature>
+    <feature refUID="1405">ConsumerProducts.CoffeeMaker.Option.MultipleBeverages</feature>
+    <feature refUID="2021">ConsumerProducts.CoffeeMaker.Program.Beverage.CaffeGrande</feature>
+    <feature refUID="2016">ConsumerProducts.CoffeeMaker.Program.Beverage.CaffeLatte</feature>
+    <feature refUID="2014">ConsumerProducts.CoffeeMaker.Program.Beverage.Cappuccino</feature>
+    <feature refUID="2013">ConsumerProducts.CoffeeMaker.Program.Beverage.Coffee</feature>
+    <feature refUID="2011">ConsumerProducts.CoffeeMaker.Program.Beverage.Espresso</feature>
+    <feature refUID="201B">ConsumerProducts.CoffeeMaker.Program.Beverage.EspressoDoppio</feature>
+    <feature refUID="2012">ConsumerProducts.CoffeeMaker.Program.Beverage.EspressoMacchiato</feature>
+    <feature refUID="2019">ConsumerProducts.CoffeeMaker.Program.Beverage.HotWater</feature>
+    <feature refUID="2015">ConsumerProducts.CoffeeMaker.Program.Beverage.LatteMacchiato</feature>
+    <feature refUID="2017">ConsumerProducts.CoffeeMaker.Program.Beverage.MilkFroth</feature>
+    <feature refUID="2010">ConsumerProducts.CoffeeMaker.Program.Beverage.Ristretto</feature>
+    <feature refUID="2018">ConsumerProducts.CoffeeMaker.Program.Beverage.WarmMilk</feature>
+    <feature refUID="2020">ConsumerProducts.CoffeeMaker.Program.Beverage.XLCoffee</feature>
+    <feature refUID="4016">ConsumerProducts.CoffeeMaker.Program.CleaningModes.ApplianceOffRinsing</feature>
+    <feature refUID="4019">ConsumerProducts.CoffeeMaker.Program.CleaningModes.ApplianceOnRinsing</feature>
+    <feature refUID="4010">ConsumerProducts.CoffeeMaker.Program.CleaningModes.Clean</feature>
+    <feature refUID="4024">ConsumerProducts.CoffeeMaker.Program.CleaningModes.CleanOutletManually</feature>
+    <feature refUID="4011">ConsumerProducts.CoffeeMaker.Program.CleaningModes.Descale</feature>
+    <feature refUID="501F">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.Americano</feature>
+    <feature refUID="5021">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.BlackEye</feature>
+    <feature refUID="5019">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.CafeAuLait</feature>
+    <feature refUID="5018">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.CafeConLeche</feature>
+    <feature refUID="5017">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.CafeCortado</feature>
+    <feature refUID="5023">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.ColdBrew</feature>
+    <feature refUID="5024">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.ColdBrewMacchiato</feature>
+    <feature refUID="5016">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.Cortado</feature>
+    <feature refUID="5022">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.DeadEye</feature>
+    <feature refUID="501A">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.Doppio</feature>
+    <feature refUID="5015">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.FlatWhite</feature>
+    <feature refUID="501D">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.Galao</feature>
+    <feature refUID="501E">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.Garoto</feature>
+    <feature refUID="5011">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.GrosserBrauner</feature>
+    <feature refUID="501B">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.Kaapi</feature>
+    <feature refUID="5010">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.KleinerBrauner</feature>
+    <feature refUID="501C">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.KoffieVerkeerd</feature>
+    <feature refUID="5020">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.RedEye</feature>
+    <feature refUID="5025">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.SlowBrew</feature>
+    <feature refUID="5012">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.Verlaengerter</feature>
+    <feature refUID="5013">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.VerlaengerterBraun</feature>
+    <feature refUID="5014">ConsumerProducts.CoffeeMaker.Program.CoffeeWorld.WienerMelange</feature>
+    <feature refUID="2000">ConsumerProducts.CoffeeMaker.ProgramGroup.Beverages</feature>
+    <feature refUID="4000">ConsumerProducts.CoffeeMaker.ProgramGroup.CleaningModes</feature>
+    <feature refUID="5000">ConsumerProducts.CoffeeMaker.ProgramGroup.CoffeeWorld</feature>
+    <feature refUID="1012">ConsumerProducts.CoffeeMaker.Status.BeverageCountdownCalcNClean</feature>
+    <feature refUID="1011">ConsumerProducts.CoffeeMaker.Status.BeverageCountdownCleaning</feature>
+    <feature refUID="1010">ConsumerProducts.CoffeeMaker.Status.BeverageCountdownDescaling</feature>
+    <feature refUID="1013">ConsumerProducts.CoffeeMaker.Status.BeverageCountdownWaterfilter</feature>
+    <feature refUID="1003">ConsumerProducts.CoffeeMaker.Status.BeverageCounterCoffee</feature>
+    <feature refUID="1004">ConsumerProducts.CoffeeMaker.Status.BeverageCounterCoffeeAndMilk</feature>
+    <feature refUID="1007">ConsumerProducts.CoffeeMaker.Status.BeverageCounterHotWater</feature>
+    <feature refUID="1015">ConsumerProducts.CoffeeMaker.Status.BeverageCounterHotWaterCups</feature>
+    <feature refUID="1014">ConsumerProducts.CoffeeMaker.Status.BeverageCounterMilk</feature>
+    <feature refUID="1020">ConsumerProducts.CoffeeMaker.Status.LastSelectedBeverage</feature>
+    <feature refUID="1000">ConsumerProducts.CoffeeMaker.Status.ProcessPhase</feature>
+  </featureDescription>
+  <errorDescription>
+    <error refEID="0213">BSH.Common.Error.ValueOutOfRange</error>
+    <error refEID="0219">BSH.Common.Error.RemoteControlNotActive</error>
+    <error refEID="021A">BSH.Common.Error.RemoteStartNotActive</error>
+    <error refEID="021B">BSH.Common.Error.LockedByLocalControl</error>
+    <error refEID="021C">BSH.Common.Error.DeviceStateNotCompliant</error>
+  </errorDescription>
+  <enumDescriptionList>
+    <enumDescription refENID="0001" enumKey="BSH.Common.EnumType.EventPresentState">
+      <enumMember refValue="0">Off</enumMember>
+      <enumMember refValue="1">Present</enumMember>
+      <enumMember refValue="2">Confirmed</enumMember>
+    </enumDescription>
+    <enumDescription refENID="0203" enumKey="BSH.Common.EnumType.OperationState">
+      <enumMember refValue="0">Inactive</enumMember>
+      <enumMember refValue="1">Ready</enumMember>
+      <enumMember refValue="2">DelayedStart</enumMember>
+      <enumMember refValue="3">Run</enumMember>
+      <enumMember refValue="4">Pause</enumMember>
+      <enumMember refValue="6">Finished</enumMember>
+      <enumMember refValue="7">Error</enumMember>
+      <enumMember refValue="8">Aborting</enumMember>
+    </enumDescription>
+    <enumDescription refENID="0204" enumKey="BSH.Common.EnumType.PowerState">
+      <enumMember refValue="1">Off</enumMember>
+      <enumMember refValue="2">On</enumMember>
+      <enumMember refValue="3">Standby</enumMember>
+    </enumDescription>
+    <enumDescription refENID="0225" enumKey="BSH.Common.EnumType.Favorite.Functionality">
+      <enumMember refValue="0">Off</enumMember>
+      <enumMember refValue="1">Program</enumMember>
+    </enumDescription>
+    <enumDescription refENID="1006" enumKey="ConsumerProducts.CoffeeMaker.EnumType.BeanAmount">
+      <enumMember refValue="20">Mild</enumMember>
+      <enumMember refValue="40">Normal</enumMember>
+      <enumMember refValue="60">Strong</enumMember>
+      <enumMember refValue="80">VeryStrong</enumMember>
+    </enumDescription>
+    <enumDescription refENID="1007" enumKey="ConsumerProducts.CoffeeMaker.EnumType.CoffeeMilkRatio">
+      <enumMember refValue="30">30Percent</enumMember>
+      <enumMember refValue="40">40Percent</enumMember>
+      <enumMember refValue="50">50Percent</enumMember>
+      <enumMember refValue="60">60Percent</enumMember>
+      <enumMember refValue="65">65Percent</enumMember>
+      <enumMember refValue="70">70Percent</enumMember>
+      <enumMember refValue="75">75Percent</enumMember>
+      <enumMember refValue="80">80Percent</enumMember>
+      <enumMember refValue="85">85Percent</enumMember>
+      <enumMember refValue="90">90Percent</enumMember>
+    </enumDescription>
+    <enumDescription refENID="1008" enumKey="ConsumerProducts.CoffeeMaker.EnumType.HotWaterTemperature">
+      <enumMember refValue="70">70C</enumMember>
+      <enumMember refValue="80">80C</enumMember>
+      <enumMember refValue="90">90C</enumMember>
+    </enumDescription>
+    <enumDescription refENID="100A" enumKey="ConsumerProducts.CoffeeMaker.EnumType.ProcessPhase">
+      <enumMember refValue="0">None</enumMember>
+      <enumMember refValue="2">Grinding</enumMember>
+      <enumMember refValue="4">CoffeeBrewing</enumMember>
+      <enumMember refValue="6">MilkFroth</enumMember>
+      <enumMember refValue="8">HotWaterDispensing</enumMember>
+      <enumMember refValue="11">RinsePhase</enumMember>
+      <enumMember refValue="13">WarmMilk</enumMember>
+    </enumDescription>
+    <enumDescription refENID="1027" enumKey="ConsumerProducts.CoffeeMaker.EnumType.AromaSelect">
+      <enumMember refValue="10">fine</enumMember>
+      <enumMember refValue="20">balanced</enumMember>
+      <enumMember refValue="30">distinctive</enumMember>
+    </enumDescription>
+    <enumDescription refENID="1042" enumKey="ConsumerProducts.CoffeeMaker.EnumType.BeverageSize">
+      <enumMember refValue="10">Small</enumMember>
+      <enumMember refValue="20">Medium</enumMember>
+      <enumMember refValue="30">Large</enumMember>
+      <enumMember refValue="40">VeryLarge</enumMember>
+    </enumDescription>
+  </enumDescriptionList>
+</featureMappingFile>

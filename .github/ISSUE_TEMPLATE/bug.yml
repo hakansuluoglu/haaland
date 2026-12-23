@@ -1,0 +1,88 @@
+name: Bug report
+description: Something in Haaland does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Two things first:
+
+        - **Remove personal data before you post.** No IP or MAC addresses, tokens, keys, serial numbers, names, coordinates, or the contents of `ev/gizli.json` or `/etc/haaland/ortam`. Replace them with made-up values such as `192.168.1.50` and `aa:bb:cc:dd:ee:ff`. Do not attach `ev/cihazlar.json` as it is.
+        - A security problem does not belong here. See [SECURITY.md](https://github.com/hakansuluoglu/haaland/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Home server (ev/)
+        - Web panel
+        - A device driver
+        - Install or update scripts (kurulum/), Docker
+        - Voice add-on (yazilim/)
+        - iPhone or Mac app (ios/)
+        - Skills or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands or taps. If it also happens in the demo (`./haaland demo`), say so; that makes it much easier to fix.
+      placeholder: |
+        1. ./haaland demo
+        2. Open http://127.0.0.1:8780 and ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The error text, the server's start-up lines or the relevant log lines, with personal data removed. Turkish messages are fine; paste them as they are.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `git rev-parse --short HEAD` in the checkout, or the content of `/opt/haaland/app/SURUM` on a service install.
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How the server runs
+      options:
+        - Linux service (kurulum/kur.sh)
+        - Docker (compose)
+        - Foreground or ./haaland baslat
+        - The demo only
+        - Not applicable
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Operating system and version, CPU architecture, Python version (`python3 --version`).
+      placeholder: Raspberry Pi OS 13 (64-bit) on a Pi 5, Python 3.14
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, if a driver is involved
+      description: Brand, model and the driver name (the `surucu` value). No address, no serial number.
+      placeholder: WiZ A60 colour bulb, driver wiz
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This report contains no real IP or MAC address, token, key, name, coordinate or other data from my home.
+          required: true

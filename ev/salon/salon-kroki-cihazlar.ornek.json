@@ -1,0 +1,50 @@
+{
+  "_not": "ORNEK oda tarifi: uydurma bir salon (L bicimli, yemek kosesi asagida). Denemek icin (gecici klasore cizer; ev/salon/ kendi salonunun klasorudur): python -m ev.arac.kroki_ciz ev/salon/salon-kroki-cihazlar.ornek.json --cikti /tmp/kroki-ornek --oda salon --onizleme ; python -m ev.panel_demo --salon /tmp/kroki-ornek. Olculer santimetre, x saga, y asagi (ustten bakis). Alanlar: python -m ev.arac.kroki_ciz --help ve ev/salon/README.md. Cihaz kimlikleri onizlemenin (ev/panel_demo.py) sahte cihazlarinin \"kroki\" alanlariyla aynidir; oyun_konsolu bilerek bagsizdir.",
+  "oda": {
+    "ad": "Salon",
+    "koseler": [[0, 0], [560, 0], [560, 300], [380, 300], [380, 500], [0, 500]]
+  },
+  "kapilar": [
+    {"bas": [0, 40], "son": [0, 130], "not": "giris kapisi, iceri acilir"},
+    {"bas": [340, 0], "son": [500, 0], "tur": "surgulu", "not": "balkon"},
+    {"bas": [380, 390], "son": [380, 480], "tur": "aciklik", "not": "mutfak geciti"}
+  ],
+  "pencereler": [
+    {"bas": [70, 0], "son": [270, 0]}
+  ],
+  "esyalar": [
+    {"tur": "hali", "x": 295, "y": 55, "en": 200, "boy": 190, "ad": "halı"},
+    {"tur": "kanepe", "x": 215, "y": 40, "en": 95, "boy": 220, "sirt": "sol", "ad": "kanepe"},
+    {"tur": "masa", "sekil": "yuvarlak", "x": 360, "y": 110, "en": 80, "boy": 80, "renk": "ahsap", "ad": "sehpa"},
+    {"tur": "koltuk", "x": 395, "y": 212, "en": 75, "boy": 75, "sirt": "alt", "aci": -15, "renk": "mavi", "ad": "koltuk"},
+    {"tur": "kutu", "x": 516, "y": 70, "en": 40, "boy": 160, "renk": "ahsap", "ad": "TV ünitesi"},
+    {"tur": "kutu", "x": 553, "y": 95, "en": 6, "boy": 110, "ton": "koyu"},
+    {"tur": "dolap", "x": 2, "y": 170, "en": 42, "boy": 130, "ad": "kitaplık"},
+    {"tur": "kutu", "x": 2, "y": 340, "en": 38, "boy": 110, "renk": "ahsap", "ad": "konsol"},
+    {"tur": "bitki", "x": 8, "y": 452, "en": 44, "boy": 44},
+    {"tur": "masa", "x": 140, "y": 355, "en": 160, "boy": 90, "renk": "ahsap", "ad": "yemek masası"},
+    {"tur": "sandalye", "x": 160, "y": 317, "en": 42, "boy": 38, "sirt": "ust"},
+    {"tur": "sandalye", "x": 238, "y": 317, "en": 42, "boy": 38, "sirt": "ust"},
+    {"tur": "sandalye", "x": 160, "y": 445, "en": 42, "boy": 38, "sirt": "alt"},
+    {"tur": "sandalye", "x": 238, "y": 445, "en": 42, "boy": 38, "sirt": "alt"}
+  ],
+  "bolgeler": [
+    {"id": "tv_kosesi", "ad": "TV köşesi",
+     "cihazlar": ["tv", "soundbar", "tv_sol_lamba", "tv_sag_lamba", "oyun_konsolu"]},
+    {"id": "oturma", "ad": "Oturma köşesi", "cihazlar": ["hue_iris", "temizleyici_salon", "klima"]},
+    {"id": "yemek", "ad": "Yemek köşesi", "cihazlar": ["sari_lamba", "ayna_lambasi"]}
+  ],
+  "cihazlar": [
+    {"id": "tv", "ad": "Televizyon", "tur": "tv", "x": 553, "y": 150},
+    {"id": "soundbar", "ad": "Soundbar", "tur": "ses", "x": 534, "y": 150},
+    {"id": "tv_sol_lamba", "ad": "Sol lambader", "tur": "isik", "x": 535, "y": 45},
+    {"id": "tv_sag_lamba", "ad": "Sağ lambader", "tur": "isik", "x": 535, "y": 255},
+    {"id": "oyun_konsolu", "ad": "Oyun konsolu", "tur": "oyun", "x": 536, "y": 95,
+     "not": "kayitta yok: panelde 'henuz bagli degil' gorunur"},
+    {"id": "hue_iris", "ad": "Renkli lamba", "tur": "isik", "x": 23, "y": 195},
+    {"id": "klima", "ad": "Klima", "tur": "klima", "x": 305, "y": 5},
+    {"id": "temizleyici_salon", "ad": "Hava temizleyici", "tur": "temizleyici", "x": 110, "y": 260},
+    {"id": "ayna_lambasi", "ad": "Ayna lambası", "tur": "isik", "x": 21, "y": 365},
+    {"id": "sari_lamba", "ad": "Sarı lamba", "tur": "isik", "x": 220, "y": 400}
+  ]
+}

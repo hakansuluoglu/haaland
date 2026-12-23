@@ -1,0 +1,13 @@
+// Haaland: kimlik ve imza ayarlari (iki hedef de buradan okur).
+//
+// Bu dosyayi degistirme. Kendi degerlerin icin ayni klasorde
+// Yerel.ornek.xcconfig'i Yerel.xcconfig adiyla kopyala ve onu duzenle;
+// Yerel.xcconfig depoya girmez (.gitignore).
+//
+// Uygulama:              $(HAALAND_BUNDLE_ID)
+// Canli Etkinlik uzantisi: $(HAALAND_BUNDLE_ID).CanliEtkinlik
+
+HAALAND_BUNDLE_ID = com.example.haaland
+DEVELOPMENT_TEAM =
+
+#include? "Yerel.xcconfig"

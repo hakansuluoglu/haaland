@@ -1,0 +1,9 @@
+{
+  "_not": "Bu dosyanin kopyasi ev/gizli.json olur: git'e girmez, yalniz sahibi okusun (chmod 600). Yalniz smartthings_token ve ntfy_konu elle yazilir (ntfy_konu bos: bildirim kapali). Geri kalan sirlari eslestirme araclari kendileri yazar, elle yazma: hue_anahtar (ev.arac.hue_esle), webos_anahtar (ev.arac.webos_esle), samsung_klima_token_<ip> (ev.arac.klima_esle), miio_token_<ad> ve xiaomi_oturum (ev.arac.xiaomi_token), dreame_oturum (ev.arac.dreame_giris). Asagidaki aciklama metinleri yer tutucudur; suruculer onlari gecerli sir saymaz.",
+  "smartthings_token": "SmartThings kisisel erisim belirteci buraya (yalniz smartthings surucusu icin)",
+  "ntfy_konu": "",
+  "hue_anahtar": "Hue kopru anahtari; elle yazma, `python -m ev.arac.hue_esle` yazar",
+  "miio_token_temizleyici_salon": "Xiaomi cihaz token'i; elle yazma, `python -m ev.arac.xiaomi_token` yazar",
+  "miio_token_temizleyici_yatak": "Xiaomi cihaz token'i; elle yazma, `python -m ev.arac.xiaomi_token` yazar",
+  "dreame_oturum": "Dreamehome oturumu (robot supurge); elle yazma, `python -m ev.arac.dreame_giris` yazar"
+}

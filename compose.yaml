@@ -1,0 +1,89 @@
+# Haaland ev sunucusu, Docker Compose ile.
+#
+# Onizleme (sahte cihazlar, her isletim sisteminde; gercek eve dokunmaz):
+#   docker compose --profile demo up --build demo
+#   -> http://127.0.0.1:8780   (kapatmak: Ctrl+C)
+#   Ana makinede baska port: HAALAND_DEMO_PORT=8781 docker compose ...
+#   (kapsayicinin icinde onizleme yine 8780'dedir).
+#   Arka planda (-d) actiysan YALNIZ onizlemeyi kapatmak icin:
+#     docker compose --profile demo rm -sf demo
+#   (`docker compose --profile demo down` ayni projenin calisan ev
+#   servisini de durdurur.)
+#   Kayitta "aktar: 0.0.0.0:8780 -> ..." satiri var ama sayfa acilmiyorsa
+#   onizleme calisiyordur; once kapsayicinin icinden dogrula:
+#     docker compose exec demo python -c "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8780/').status)"
+#   200 geliyorsa sorun bu dosyada degil, Docker'in sanal makinesinin port
+#   yonlendirmesindedir (colima: ~/.colima/_lima/colima/ha.stderr.log
+#   icinde "failed to set up forwarding tcp port 8780").
+#
+# Ev sunucusu (Linux):
+#   docker compose up -d --build ev
+#   -> http://<bu-makinenin-ip>:8757  (ev agina ACIK, parolasiz; bkz.
+#      EV_ERISIM_KILIT ve ev/README.md)
+#   Guncelleme: git pull && docker compose up -d --build ev
+#   Durdurma:   docker compose down     (veri ./ev'de kalir)
+#   Kayitlar:   docker compose logs -f ev
+#   ev/cihazlar.json yoksa sunucu bos evle acilir (cihaz eklemek:
+#   ev/README.md "Kurulum"; araclar: docker compose run --rm ev python -m
+#   ev.arac.<arac>). Kayit bozuksa (ya da
+#   EV_LANI gecersizse) neden yazip 2 koduyla cikar; Docker onu artan
+#   beklemeyle yeniden dener — nedeni kayitlarda ara.
+#
+# Veri nerede: ev sunucusu kod klasoru ev/'in ICINE yazar (cihazlar.json,
+# gizli.json, rutinler.json, ogrenilen.json, erisim*.json, oda krokileri).
+# Bu yuzden depodaki ./ev klasoru kapsayiciya baglanir: veri ana makinede,
+# kapsayici silinse de kalir; imaj sirlari hic icermez (.dockerignore).
+# Kapsayici ./ev'e yazabilmeli: klasorun sahibi 1000 degilse
+#   HAALAND_UID=$(id -u) HAALAND_GID=$(id -g) docker compose up -d ev
+# (ya da bu iki satiri depo kokundeki .env dosyasina yaz).
+# Durum birimi (haaland-durum: bekleyen zamanlayicilar, etkin kip,
+# onbellekler) Compose proje adiyla adlanir; proje adi varsayilan olarak
+# klasorun adidir. Klasoru yeniden adlandirir ya da yeniden indirirsen yeni,
+# bos bir birim acilir. Adin sabit kalmasi icin .env dosyasina
+#   COMPOSE_PROJECT_NAME=haaland
+# yaz (birim: haaland_haaland-durum).
+#
+# Neden ana makine agi (network_mode: host): ev sunucusu cihazlari yerel agda
+# yayinla (SSDP/mDNS/UDP) bulur ve panelin erisim duzeyini istemcinin MAC
+# adresinden (ip neigh) cikarir. Kopru aginda (ports:) ikisi de calismaz.
+#
+# Docker Desktop (macOS / Windows): kapsayicilar bir sanal makinede kosar;
+# "host" agi o sanal makinenin agidir, ev agi degil. Cihaz bulma ve MAC'e
+# gore erisim orada calismaz. Docker Desktop'ta yalniz onizlemeyi kullan;
+# gercek ev sunucusu icin Linux'ta bu dosyayi ya da kurulum/kur.sh'yi,
+# macOS'ta ./haaland baslat ev'i kullan.
+#
+# Ses eklentisi (dinleyici) bu dosyada yok: kurulum/kur.sh --ses.
+
+services:
+  ev:
+    build: .
+    image: haaland:yerel
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    user: "${HAALAND_UID:-1000}:${HAALAND_GID:-1000}"
+    environment:
+      EV_HOST: "0.0.0.0"
+      EV_PORT: "8757"
+      TZ: "${HAALAND_SAAT_DILIMI:-Europe/Istanbul}"
+      EV_SAAT_DILIMI: "${HAALAND_SAAT_DILIMI:-Europe/Istanbul}"
+      # Diger ayarlar kurulum/ortam.ornek'te anlatilir; gerekenleri buraya
+      # ekle, ornek:
+      # EV_ERISIM_KILIT: "1"
+      # EV_KONUM: "41.01,28.98"
+    volumes:
+      - ./ev:/opt/haaland/app/ev
+      - haaland-durum:/var/lib/haaland
+
+  demo:
+    build: .
+    image: haaland:yerel
+    profiles: ["demo"]
+    init: true
+    command: demo
+    ports:
+      - "127.0.0.1:${HAALAND_DEMO_PORT:-8780}:8780"
+
+volumes:
+  haaland-durum:

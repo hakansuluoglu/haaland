@@ -1,0 +1,49 @@
+# Ses eklentisi (yazilim/: dinleyici + sohbet) — ev sunucusunun
+# bagimliliklarina EK olarak, SURUM SABITLI.
+#
+#   yazilim/.venv/bin/pip install -r requirements-ses.txt
+#
+# Dinleyici `--ev` ile ev/ paketini de ice aktardigi icin ev sunucusunun
+# listesini de icerir (asagidaki -r satiri).
+#
+# Nasil uretildi: requirements.txt'teki yontemle; yazilim/ altindaki kodun ice
+# aktardigi paketler (aioesphomeapi, anthropic, numpy, onnxruntime, requests)
+# + ev/ paketleri birlikte cozuldu, requirements.txt'te olanlar cikarildi.
+# x86_64 / aarch64 Linux ve Apple Silicon macOS (macOS 14+: onnxruntime
+# 1.28.0 tekerlegi daha eskisini desteklemez), Python 3.13 ve 3.14 icin ayni
+# liste cikar. Intel Mac'te cozulmez (aioesphomeapi orada cryptography<49
+# ister).
+#
+# Bilerek DISARIDA (gerekirse elle kur): faster-whisper (yerel STT,
+# SES_STT=yerel), sounddevice (bu makinenin mikrofonu).
+-r requirements.txt
+aioesphomeapi==45.10.2
+annotated-types==0.8.0
+anthropic==0.122.0
+anyio==4.14.2
+async-interrupt==1.2.2
+chacha20poly1305-reuseable==0.13.2
+charset-normalizer==3.5.0
+distro==1.9.0
+docstring-parser==0.18.0
+flatbuffers==25.12.19
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+ifaddr==0.2.0
+jiter==0.16.0
+noiseprotocol==0.3.1
+numpy==2.5.2
+onnxruntime==1.28.0
+packaging==26.3
+protobuf==7.35.1
+pydantic==2.13.4
+pydantic-core==2.46.4
+requests==2.34.2
+sniffio==1.3.1
+typing-extensions==4.16.0
+typing-inspection==0.4.4
+tzdata==2026.3
+tzlocal==5.4.4
+urllib3==2.7.0
+zeroconf==0.150.0

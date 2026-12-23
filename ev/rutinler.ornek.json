@@ -1,0 +1,80 @@
+{
+  "iyi_geceler": {
+    "baslik": "İyi geceler",
+    "tetik": ["iyi geceler", "good night"],
+    "mod_bitir": true,
+    "eylemler": [
+      {"cihaz": "salon_isiklari", "eylem": "kapat"},
+      {"cihaz": "salon_avize", "eylem": "kapat"},
+      {"cihaz": "lambader", "eylem": "kapat"},
+      {"cihaz": "masa_lambasi", "eylem": "kapat"},
+      {"cihaz": "tv", "eylem": "kapat"},
+      {"cihaz": "gece_lambasi", "eylem": "parlaklik", "deger": 10}
+    ]
+  },
+  "film_modu": {
+    "baslik": "Film modu",
+    "tetik": ["film modu"],
+    "mod_baslat": "film",
+    "mod_bitis": {
+      "eylemler": [
+        {"cihaz": "temizleyici_salon", "eylem": "mod", "deger": "otomatik"}
+      ],
+      "kosul": {"temizleyici_salon": "aciksa"}
+    },
+    "surekli": [
+      {"cihaz": "temizleyici_salon", "tur": "sinirli_otomatik"}
+    ],
+    "kosul": {"temizleyici_salon": "aciksa"},
+    "eylemler": [
+      {"cihaz": "salon_avize", "eylem": "kapat"},
+      {"cihaz": "lambader", "eylem": "parlaklik", "deger": 10},
+      {"cihaz": "renkli_lamba", "eylem": "parlaklik", "deger": 5},
+      {"cihaz": "renkli_lamba", "eylem": "renk", "deger": "#4030ff"},
+      {"cihaz": "tv", "eylem": "uygulama", "deger": "Netflix"},
+      {"cihaz": "temizleyici_salon", "eylem": "fan_hizi", "deger": 1}
+    ]
+  },
+  "film_bitti": {
+    "baslik": "Film bitti",
+    "tetik": ["film bitti"],
+    "mod_bitir": true,
+    "eylemler": [
+      {"cihaz": "renkli_lamba", "eylem": "renk_sicakligi", "deger": 2700},
+      {"cihaz": "renkli_lamba", "eylem": "parlaklik", "deger": 60},
+      {"cihaz": "lambader", "eylem": "parlaklik", "deger": 60}
+    ]
+  },
+  "aksam_isigi": {
+    "baslik": "Akşam ışığı",
+    "tetik": [],
+    "zaman": {"tur": "gun_batimi", "kayma_dk": -15},
+    "kosul": {"lambader": "kapaliysa", "renkli_lamba": "kapaliysa"},
+    "eylemler": [
+      {"cihaz": "lambader", "eylem": "renk_sicakligi", "deger": 2700},
+      {"cihaz": "lambader", "eylem": "parlaklik", "deger": 60},
+      {"cihaz": "renkli_lamba", "eylem": "renk_sicakligi", "deger": 2700},
+      {"cihaz": "renkli_lamba", "eylem": "parlaklik", "deger": 60}
+    ]
+  },
+  "gece_kisma": {
+    "baslik": "Gece kısma",
+    "tetik": [],
+    "zaman": {"tur": "saat", "saat": "01:00", "gec_kalma_dk": 180},
+    "kosul": {"lambader": "aciksa", "salon_avize": "aciksa"},
+    "eylemler": [
+      {"cihaz": "lambader", "eylem": "parlaklik", "deger": 15},
+      {"cihaz": "salon_avize", "eylem": "kapat"}
+    ]
+  },
+  "gunaydin": {
+    "baslik": "Günaydın",
+    "tetik": ["günaydın"],
+    "zaman": {"tur": "saat", "saat": "07:30",
+              "gunler": ["pzt", "sal", "car", "per", "cum"]},
+    "eylemler": [
+      {"cihaz": "gece_lambasi", "eylem": "parlaklik", "deger": 40},
+      {"cihaz": "salon_isiklari", "eylem": "ac"}
+    ]
+  }
+}

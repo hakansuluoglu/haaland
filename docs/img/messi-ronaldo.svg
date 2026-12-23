@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+  <defs>
+    <clipPath id="kart"><rect width="1200" height="760" rx="36"/></clipPath>
+
+    <linearGradient id="perde-boya" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18727c"/>
+      <stop offset="1" stop-color="#0f5560"/>
+    </linearGradient>
+    <!-- limbs: body colour at the root (so they merge with the chest), lighter toward the paw -->
+    <linearGradient id="kol-boya" gradientUnits="userSpaceOnUse" x1="740" y1="450" x2="520" y2="600">
+      <stop offset="0" stop-color="#e3913f"/>
+      <stop offset=".45" stop-color="#e3913f"/>
+      <stop offset="1" stop-color="#efab62"/>
+    </linearGradient>
+    <linearGradient id="bacak-boya" gradientUnits="userSpaceOnUse" x1="890" y1="400" x2="730" y2="710">
+      <stop offset="0" stop-color="#e3913f"/>
+      <stop offset=".5" stop-color="#e3913f"/>
+      <stop offset="1" stop-color="#efab62"/>
+    </linearGradient>
+    <linearGradient id="alin-boya" gradientUnits="userSpaceOnUse" x1="0" y1="-52" x2="0" y2="41">
+      <stop offset="0" stop-color="#e3913f"/>
+      <stop offset="1" stop-color="#f0ad64"/>
+    </linearGradient>
+    <radialGradient id="iris" gradientUnits="userSpaceOnUse" cx="58" cy="-10" r="31">
+      <stop offset="0" stop-color="#6f7f36"/>
+      <stop offset=".62" stop-color="#9c9a3c"/>
+      <stop offset=".86" stop-color="#c6a03a"/>
+      <stop offset="1" stop-color="#b87f28"/>
+    </radialGradient>
+
+    <!-- silhouettes, reused for fill, clipping, rim light and cast shadows -->
+    <path id="minder-yol" d="M0 268C90 266 190 282 280 318L570 540C582 552 580 568 556 580Q536 617 495 616Q475 653 434 652Q414 689 372 688Q353 725 311 724Q292 761 250 760L0 760Z"/>
+    <path id="battaniye-yol" d="M0 520C300 505 600 500 800 524C950 536 1100 544 1200 552V760H0Z"/>
+
+    <!-- sleeping cat: back mound (runs under the awake cat's chin) and head (own frame, see #uyuyan-kafa) -->
+    <path id="uyuyan-govde-yol" d="M372 360C380 280 420 196 492 190C566 186 606 206 626 228C650 256 668 278 684 296C712 328 752 350 804 358L804 540L600 540C585 552 572 560 560 560C520 556 480 540 440 500Z"/>
+    <path id="uyuyan-bas-yol" d="M207 474C204 462 208 450 218 444C228 438 238 436 244 428C248 418 250 404 256 390C266 362 290 338 322 322C368 300 430 294 478 304C528 316 562 352 566 398C570 446 548 496 504 522C452 548 340 552 282 542C254 537 230 528 219 510C212 498 208 486 207 474Z"/>
+    <path id="uyuyan-uzak-kulak-yol" d="M330 324C330 282 336 238 344 202C346 192 355 190 361 197C386 228 410 262 432 300L380 332Z"/>
+    <path id="uyuyan-yakin-kulak-yol" d="M444 312C478 284 540 262 590 254C600 253 605 261 601 270C590 304 574 340 556 368Z"/>
+
+    <!-- awake cat: body runs past the right card edge; limbs overlap the chest in the same colour -->
+    <path id="uyanik-govde-yol" d="M774 300L866 262C896 248 936 246 972 256C1040 276 1090 300 1160 304C1200 306 1240 298 1284 290L1284 590C1194 550 1104 568 1014 568C954 568 904 558 864 548L774 548Z"/>
+    <path id="kol-yol" d="M726 300C718 360 708 414 686 446C664 476 614 506 574 524C554 532 532 538 518.2 549.1A20 20 0 0 0 500.4 584.4A20 20 0 0 0 511.5 618.2A20 20 0 0 0 537.1 643.1A20 20 0 0 0 568.8 655.6C586 652 602 636 614 616C640 584 694 556 744 546L830 548L830 300Z"/>
+    <path id="bacak-yol" d="M850 330C846 370 836 410 820 446C810 468 800 488 789 508C776 534 762 562 749 589C741 604 732 618 723 631C714 646 690 658 682.4 673.1A16 16 0 0 0 699.3 696.4A16 16 0 0 0 716 723.2A16 16 0 0 0 747.3 727.2A16 16 0 0 0 775.7 727.7C788 706 782 686 790 667C796 652 804 636 811 622C826 594 842 568 856 544C874 512 898 484 910 460C922 436 926 402 916 372C910 350 884 332 850 330Z"/>
+    <!-- awake head, ears and face are drawn symmetric in the head's own frame, then tilted once -->
+    <path id="uyanik-bas-yol" d="M0 -104C42 -106 82 -97 104 -74C121 -55 130 -30 130 -4C130 26 119 53 100 76C83 97 62 115 40 124.5C27 130.5 13 132 0 132C-13 132 -27 130.5 -40 124.5C-62 115 -83 97 -100 76C-119 53 -130 26 -130 -4C-130 -30 -121 -55 -104 -74C-82 -97 -42 -106 0 -104Z"/>
+    <path id="uyanik-kulak-yol" d="M42 -95C58 -126 82 -158 102 -176C107 -180 114 -178 116 -172C128 -138 134 -98 132 -50Z"/>
+    <path id="goz-yol" d="M29.5 -19.4Q58 -38 86 -20.8A30 30 0 1 1 29.5 -19.4Z"/>
+
+    <clipPath id="minder-kirp"><use href="#minder-yol"/></clipPath>
+    <clipPath id="zemin-kirp"><use href="#minder-yol"/><use href="#battaniye-yol"/></clipPath>
+    <clipPath id="uyuyan-govde-kirp"><use href="#uyuyan-govde-yol"/></clipPath>
+    <clipPath id="uyuyan-govde-ic"><use href="#uyuyan-govde-yol" transform="translate(6 8)"/></clipPath>
+    <clipPath id="uyuyan-bas-kirp"><use href="#uyuyan-bas-yol"/></clipPath>
+    <clipPath id="uyuyan-bas-ic"><use href="#uyuyan-bas-yol" transform="translate(6 8)"/></clipPath>
+    <clipPath id="uyuyan-uzak-kulak-kirp"><use href="#uyuyan-uzak-kulak-yol"/></clipPath>
+    <clipPath id="uyuyan-yakin-kulak-kirp"><use href="#uyuyan-yakin-kulak-yol"/></clipPath>
+    <clipPath id="uyanik-govde-kirp"><use href="#uyanik-govde-yol"/></clipPath>
+    <clipPath id="uyanik-govde-ic"><use href="#uyanik-govde-yol" transform="translate(6 8)"/></clipPath>
+    <clipPath id="uyanik-bas-kirp"><use href="#uyanik-bas-yol"/></clipPath>
+    <clipPath id="uyanik-bas-ic"><use href="#uyanik-bas-yol" transform="translate(4 6)"/></clipPath>
+    <clipPath id="uyanik-kulak-kirp"><use href="#uyanik-kulak-yol"/></clipPath>
+    <clipPath id="kol-kirp"><use href="#kol-yol"/></clipPath>
+    <clipPath id="bacak-kirp"><use href="#bacak-yol"/></clipPath>
+    <clipPath id="goz-kirp"><use href="#goz-yol"/></clipPath>
+    <!-- everything the awake head can cast its shadow on -->
+    <clipPath id="kurk-kirp"><use href="#uyuyan-govde-yol"/><use href="#uyanik-govde-yol"/><use href="#kol-yol"/><use href="#bacak-yol"/></clipPath>
+
+    <!-- one awake ear and one awake eye, mirrored for the other side -->
+    <g id="uyanik-kulak">
+      <use href="#uyanik-kulak-yol" fill="#f5bd7a"/>
+      <g clip-path="url(#uyanik-kulak-kirp)">
+        <path d="M61 -96C73 -122 89 -146 103 -163C115 -132 122 -98 122 -60C102 -76 81 -88 61 -96Z" fill="#f4cdb0"/>
+        <path d="M77 -96C86 -115 96 -132 103 -144C111 -122 115 -98 116 -74C102 -84 90 -91 77 -96Z" fill="#e6a78c"/>
+        <g fill="none" stroke="#fbe7ca" stroke-width="2.6" stroke-linecap="round">
+          <path d="M63 -94Q87 -104 105 -96"/>
+          <path d="M71 -106Q93 -118 109 -114"/>
+        </g>
+      </g>
+    </g>
+    <g id="goz" transform="rotate(-6 58 -10)">
+      <use href="#goz-yol" fill="url(#iris)"/>
+      <g clip-path="url(#goz-kirp)">
+        <circle cx="58" cy="-8.5" r="19" fill="#17130f"/>
+      </g>
+      <use href="#goz-yol" fill="none" stroke="#4a2410" stroke-width="2"/>
+      <path d="M25.5 -11Q26 -16 29.5 -19.4Q58 -38 86 -20.8" fill="none" stroke="#3a1c0c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#kart)">
+
+    <!-- ============ background: teal curtain ============ -->
+    <g id="arka-plan">
+      <rect width="1200" height="760" fill="url(#perde-boya)"/>
+      <g id="perde-kivrimlari" fill="#0c4852" opacity=".55">
+        <path d="M70 0C82 200 62 420 78 760H138C120 480 136 220 124 0Z"/>
+        <path d="M352 0C360 220 346 440 356 760H398C388 460 400 220 392 0Z"/>
+        <path d="M958 0C970 200 952 420 964 760H1022C1008 470 1022 210 1012 0Z"/>
+        <path d="M1150 0C1158 220 1146 440 1154 760H1200V0Z"/>
+      </g>
+      <g id="perde-isiklari" fill="#2a8a93" opacity=".35">
+        <path d="M8 0C16 220 4 440 12 760H40C32 460 42 220 36 0Z"/>
+        <path d="M250 0C258 220 246 440 254 760H290C282 460 292 220 286 0Z"/>
+        <path d="M520 0C528 220 516 440 524 760H570C562 460 572 220 566 0Z"/>
+        <path d="M1060 0C1068 220 1056 440 1064 760H1100C1092 460 1102 220 1096 0Z"/>
+      </g>
+      <!-- pale embroidered threads: loose twists, no two alike, kept clear of the ear tips -->
+      <g id="perde-iplikleri" fill="none" stroke="#cfe9df" stroke-width="2.4" stroke-linecap="round" opacity=".45">
+        <path d="M176 -6C194 42 160 86 178 138S198 222 174 300" stroke-dasharray="52 10 34 14 70 9"/>
+        <path d="M190 -6C166 50 200 100 180 152S162 236 188 300" stroke-dasharray="20 12 46 10"/>
+        <path d="M446 -6C460 30 436 70 450 112S462 170 448 210" stroke-dasharray="38 9 61 12 25 8"/>
+        <path d="M458 -6C440 38 466 82 452 124S440 176 456 210" stroke-dasharray="30 14 18 9"/>
+        <path d="M1088 -6C1104 44 1076 96 1092 148S1108 240 1090 330" stroke-dasharray="64 11 28 12 40 9"/>
+        <path d="M1100 -6C1080 52 1110 104 1094 160S1078 246 1098 330" stroke-dasharray="22 13 50 10"/>
+      </g>
+    </g>
+
+    <!-- ============ blanket ============ -->
+    <g id="battaniye">
+      <use href="#battaniye-yol" fill="#342d1d"/>
+      <g fill="none" stroke="#4b422b" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 11">
+        <path d="M560 610C760 596 1000 604 1200 624"/>
+        <path d="M430 648C700 624 1000 634 1200 656"/>
+        <path d="M330 690C660 656 1000 664 1200 688"/>
+        <path d="M250 730C620 690 1000 694 1200 720"/>
+        <path d="M400 752C680 724 1000 726 1200 750"/>
+      </g>
+    </g>
+
+    <!-- ============ cushion ============ -->
+    <g id="minder">
+      <use href="#minder-yol" fill="#5d6d8a"/>
+      <g clip-path="url(#minder-kirp)" fill="none" stroke-linecap="round">
+        <g stroke="#4a5873" stroke-width="5">
+          <path d="M495 616Q430 500 343 357"/>
+          <path d="M434 652Q360 520 282 393"/>
+          <path d="M372 688Q300 560 200 395"/>
+          <path d="M311 724Q230 580 120 400Q80 336 50 280"/>
+          <path d="M250 760Q150 600 0 350"/>
+          <path d="M168 760Q90 640 0 486"/>
+          <path d="M86 760Q40 690 0 622"/>
+        </g>
+        <g stroke="#7888a5" stroke-width="2.4" opacity=".7" transform="translate(7 -3)">
+          <path d="M434 652Q360 520 282 393"/>
+          <path d="M372 688Q300 560 200 395"/>
+          <path d="M311 724Q230 580 120 400Q80 336 50 280"/>
+          <path d="M250 760Q150 600 0 350"/>
+          <path d="M168 760Q90 640 0 486"/>
+          <path d="M86 760Q40 690 0 622"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ============ shadows on cushion and blanket ============ -->
+    <g id="zemin-golgeleri" fill="#0b0a12" opacity=".34" clip-path="url(#zemin-kirp)">
+      <use href="#uyuyan-bas-yol" transform="translate(-12 42) scale(.95)"/>
+      <use href="#kol-yol" transform="translate(8 14)"/>
+      <use href="#bacak-yol" transform="translate(10 12)"/>
+      <use href="#uyanik-govde-yol" transform="translate(0 12)"/>
+    </g>
+
+    <!-- ============ sleeping cat: back mound ============ -->
+    <g id="uyuyan-kedi-govde">
+      <use href="#uyuyan-govde-yol" fill="#f1ad66"/>
+      <g clip-path="url(#uyuyan-govde-kirp)">
+        <g clip-path="url(#uyuyan-govde-ic)">
+          <rect width="1200" height="760" fill="#dd8535"/>
+        </g>
+        <g id="uyuyan-govde-cizgiler" fill="#bf6a22">
+          <path d="M436 206C442 236 436 268 424 296C444 268 454 236 449 202Z"/>
+          <path d="M494 192C506 228 506 268 498 306C518 270 520 228 508 191Z"/>
+          <path d="M548 202C570 250 576 310 566 370C590 312 586 252 562 206Z"/>
+          <path d="M604 304C624 342 630 390 620 438C640 392 638 344 615 298Z"/>
+          <path d="M560 424C574 452 578 484 572 514C589 486 588 452 572 419Z"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ============ awake cat: body (chest, flank) ============ -->
+    <g id="uyanik-kedi-govde">
+      <use href="#uyanik-govde-yol" fill="#f5bd7a"/>
+      <g clip-path="url(#uyanik-govde-kirp)">
+        <g clip-path="url(#uyanik-govde-ic)">
+          <rect width="1300" height="760" fill="#cb7629"/>
+          <use href="#uyanik-govde-yol" transform="translate(-12 -14)" fill="#e3913f"/>
+        </g>
+        <!-- tabby stripes on the flank: fine, tapered, uneven -->
+        <g id="uyanik-govde-cizgiler" fill="#bf6a22" opacity=".75">
+          <path d="M966 255C952 296 954 340 970 380C963 340 965 298 979 258Z"/>
+          <path d="M938 318C932 346 936 374 948 400C946 374 944 346 938 318Z"/>
+          <path d="M1034 275C1024 298 1024 322 1030 344C1032 322 1036 298 1046 279Z"/>
+          <path d="M1030 388C1026 424 1034 458 1050 488C1046 458 1042 424 1030 388Z"/>
+          <path d="M1098 298C1080 352 1084 414 1106 468C1098 414 1098 354 1112 301Z"/>
+          <path d="M1158 304C1148 330 1148 358 1156 382C1156 358 1160 330 1170 305Z"/>
+          <path d="M1166 420C1164 452 1172 486 1186 514C1182 486 1178 452 1166 420Z"/>
+          <path d="M1086 567C1074 542 1076 516 1088 494C1084 518 1086 542 1097 567Z"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ============ sleeping cat: head ============ -->
+    <g id="uyuyan-kedi">
+      <g id="uyuyan-kafa" transform="translate(-22 28) scale(.95)">
+        <g id="uyuyan-uzak-kulak">
+          <use href="#uyuyan-uzak-kulak-yol" fill="#f1ad66"/>
+          <g clip-path="url(#uyuyan-uzak-kulak-kirp)">
+            <use href="#uyuyan-uzak-kulak-yol" transform="translate(6 5)" fill="#dd8535"/>
+            <path d="M345 316C345 282 349 250 354 224C375 250 395 277 413 304Z" fill="#d98c78"/>
+            <path d="M357 308C358 286 361 265 364 248C379 266 391 285 401 302Z" fill="#c47564"/>
+          </g>
+        </g>
+
+        <g id="uyuyan-bas">
+          <use href="#uyuyan-bas-yol" fill="#f1ad66"/>
+          <g clip-path="url(#uyuyan-bas-kirp)">
+            <g clip-path="url(#uyuyan-bas-ic)">
+              <rect width="1200" height="760" fill="#c36c22"/>
+              <use href="#uyuyan-bas-yol" transform="translate(-7 -10)" fill="#dd8535"/>
+            </g>
+            <!-- lighter whisker pad, cream lip and chin -->
+            <path d="M214 446C234 438 268 452 284 474C298 494 294 522 276 538C250 534 228 524 218 508C210 494 206 470 214 446Z" fill="#e9a157"/>
+            <path d="M209 490C213 506 224 522 244 532C270 542 310 546 350 547C318 538 286 530 262 520C246 513 232 506 222 497Z" fill="#fbe4c2"/>
+            <!-- tabby stripes: from the nose bridge back between the ears, then cheek lines -->
+            <g id="uyuyan-bas-cizgiler" fill="#bf6a22">
+              <path d="M262 384Q288 338 348 312Q298 348 262 384Z"/>
+              <path d="M272 398Q310 344 390 310Q322 354 272 398Z"/>
+              <path d="M286 410Q336 354 432 312Q348 364 286 410Z"/>
+              <path d="M302 420Q362 366 466 324Q372 376 302 420Z"/>
+              <path d="M388 442Q446 434 504 454Q446 445 388 442Z"/>
+              <path d="M378 466Q442 467 502 494Q440 479 378 466Z"/>
+              <path d="M344 504Q406 519 472 512Q406 527 344 504Z"/>
+            </g>
+          </g>
+          <!-- nose leather -->
+          <path d="M205 473C204 465 209 457 218 453C226 451 234 455 236 463C236 471 230 479 221 483C214 486 207 481 205 473Z" fill="#e58a80" stroke="#c4635a" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M212 467C215 470 215 475 212 479" fill="none" stroke="#a84a44" stroke-width="2" stroke-linecap="round"/>
+          <!-- mouth, eyes -->
+          <g fill="none" stroke="#5a2a10" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M214 488C215 495 221 501 231 503C246 506 264 503 278 492" stroke-width="2.8"/>
+            <path d="M300 432C318 450 354 452 378 434" stroke-width="4.2"/>
+            <path d="M254 404C259 412 269 414 278 407" stroke-width="3.2"/>
+          </g>
+          <g fill="#b25f1e">
+            <circle cx="244" cy="482" r="2"/><circle cx="256" cy="490" r="2"/><circle cx="246" cy="496" r="2"/><circle cx="260" cy="478" r="2"/>
+          </g>
+        </g>
+
+        <g id="uyuyan-yakin-kulak">
+          <use href="#uyuyan-yakin-kulak-yol" fill="#f1ad66"/>
+          <g clip-path="url(#uyuyan-yakin-kulak-kirp)">
+            <use href="#uyuyan-yakin-kulak-yol" transform="translate(3 7)" fill="#dd8535"/>
+            <path d="M480 312C512 292 554 276 588 268C592 270 592 276 590 282C580 308 568 332 554 352C532 334 506 320 480 312Z" fill="#ecb49c"/>
+            <path d="M512 308C536 296 562 286 582 280C574 302 564 322 552 338C540 326 526 316 512 308Z" fill="#d98c78"/>
+            <g fill="none" stroke="#fbe4c2" stroke-width="2.4" stroke-linecap="round">
+              <path d="M484 316Q516 314 544 324"/>
+              <path d="M494 326Q522 330 546 344"/>
+            </g>
+          </g>
+        </g>
+
+        <g id="uyuyan-biyiklar" fill="none" stroke="#fff4e2" stroke-width="2" stroke-linecap="round" opacity=".9">
+          <path d="M206 448Q164 430 120 396"/>
+          <path d="M204 456Q156 448 104 436"/>
+          <path d="M240 500Q186 508 128 500"/>
+          <path d="M244 506Q196 528 148 552"/>
+          <path d="M250 510Q224 548 186 584"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ============ awake cat: front legs ============ -->
+    <g id="uyanik-kedi-patiler">
+      <g id="fasulyeli-pati">
+        <use href="#kol-yol" fill="url(#kol-boya)"/>
+        <g clip-path="url(#kol-kirp)">
+          <!-- under-shade along the lower edge, rim light along the upper edge; both taper out toward the chest -->
+          <path d="M568.8 655.6C586 652 602 636 614 616C640 584 694 556 744 546L776 548C722 552 666 572 628 606C610 626 592 640 568 644C556 646 548 644 540 640L537 643A20 20 0 0 0 568.8 655.6Z" fill="#cb7629"/>
+          <path d="M704 418C698 432 692 440 686 446C664 476 614 506 574 524C554 532 532 538 518.2 549.1A20 20 0 0 0 491.4 557.7L497 562C503 555 512 551 522 548C544 543 560 539 578 533C618 516 666 488 690 456C696 446 701 434 704 418Z" fill="#f5bd7a"/>
+          <g fill="#bf6a22">
+            <path d="M588 518Q584 566 618 610Q598 566 596 515Z"/>
+            <path d="M630 496Q628 544 662 584Q642 542 638 492Z"/>
+            <path d="M670 462Q672 512 708 558Q686 510 678 454Z"/>
+          </g>
+        </g>
+        <g id="fasulyeler" fill="#ee9f97">
+          <ellipse cx="556.6" cy="590" rx="24" ry="18" transform="rotate(58 556.6 590)"/>
+          <circle cx="516.8" cy="570.1" r="10"/>
+          <circle cx="519.5" cy="597.4" r="10"/>
+          <circle cx="533.8" cy="620.2" r="10"/>
+          <circle cx="557.1" cy="634.6" r="10"/>
+        </g>
+      </g>
+
+      <!-- the chest between the two legs sits back in shade -->
+      <path id="gogus-golgesi" d="M812 436C800 470 786 508 769 548L742 546C768 524 794 484 812 436Z" fill="#cb7629"/>
+
+      <g id="uzun-bacak">
+        <use href="#bacak-yol" fill="url(#bacak-boya)"/>
+        <g clip-path="url(#bacak-kirp)">
+          <path d="M775.7 727.7C788 706 782 686 790 667C796 652 804 636 811 622C826 594 842 568 856 544C874 512 898 484 910 460C922 436 926 402 916 372C918 400 912 430 900 452C886 478 864 506 846 536C832 560 814 590 800 616C792 632 784 648 779 662C772 682 774 704 762 722Z" fill="#cb7629"/>
+          <path d="M806 474C802 486 795 497 789 508C776 534 762 562 749 589C741 604 732 618 723 631C714 646 690 658 682.4 673.1A16 16 0 0 0 681 686L689 684C688 678 692 672 698 667C712 656 722 646 730 636C739 622 748 608 755.5 593C768 566 782 538 795 512C800 502 804 490 806 474Z" fill="#f5bd7a"/>
+          <g fill="#bf6a22">
+            <path d="M826 446Q844 480 882 498Q850 476 834 440Z"/>
+            <path d="M800 496Q818 530 856 548Q824 526 808 490Z"/>
+            <path d="M772 552Q790 584 826 600Q796 580 780 546Z"/>
+            <path d="M746 604Q762 634 796 648Q768 630 754 598Z"/>
+          </g>
+          <g fill="none" stroke="#b9702c" stroke-width="2.6" stroke-linecap="round">
+            <path d="M699.3 696.4Q704 686 711 678"/>
+            <path d="M716 723.2Q721 711 729 701"/>
+            <path d="M747.3 727.2Q751 716 758 707"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- ============ the one cast shadow: awake head on the sleeping cat's back and on its own chest ============ -->
+    <g id="temas-golgesi" clip-path="url(#kurk-kirp)">
+      <use href="#uyanik-bas-yol" transform="translate(763 253) rotate(8) scale(1.06)" fill="#5e2606" opacity=".3"/>
+    </g>
+
+    <!-- ============ awake cat: head ============ -->
+    <g id="uyanik-kedi-bas" transform="translate(756 238) rotate(8) scale(1.06)">
+      <use href="#uyanik-kulak" transform="scale(-1 1)"/>
+      <use href="#uyanik-kulak" transform="rotate(7 90 -76)"/>
+
+      <use href="#uyanik-bas-yol" fill="#f5bd7a"/>
+      <g clip-path="url(#uyanik-bas-kirp)">
+        <g clip-path="url(#uyanik-bas-ic)">
+          <rect x="-200" y="-200" width="400" height="400" fill="#d78434"/>
+          <use href="#uyanik-bas-yol" transform="translate(-5 -6)" fill="#e3913f"/>
+        </g>
+        <!-- pale blaze down the bridge, cream muzzle and chin -->
+        <path d="M0 -52C-4 -38 -10 -22 -11 -4C-12 14 -14 28 -16 41L16 41C14 28 12 14 11 -4C10 -22 4 -38 0 -52Z" fill="url(#alin-boya)"/>
+        <path d="M0 56C-16 48 -52 53 -54 75C-55 92 -37 101 -21 99C-14 116 14 116 21 99C37 101 55 92 54 75C52 53 16 48 0 56Z" fill="#fbe4c2"/>
+        <!-- tabby: fine forehead lines converging between the brows, cheek lines from the outer eye corners -->
+        <g id="uyanik-bas-cizgiler" fill="#bf6a22">
+          <path id="alin-orta" d="M-2.5 -105Q-3 -92 0 -80Q3 -92 2.5 -105Z"/>
+          <g id="cizgi-yarim">
+            <path d="M15 -106Q18 -80 5 -54Q24 -78 22 -106Z"/>
+            <path d="M40 -104Q46 -86 38 -68Q52 -84 48 -103Z"/>
+            <path d="M65 -98Q76 -82 78 -62Q85 -82 73 -96Z"/>
+            <path d="M92 -18Q112 -24 131 -15Q112 -15 92 -18Z"/>
+            <path d="M90 8Q111 12 127 33Q108 24 90 8Z"/>
+          </g>
+          <use href="#cizgi-yarim" transform="scale(-1 1)"/>
+        </g>
+      </g>
+
+      <!-- eyes: round, same lid on both; catchlights on the same side -->
+      <g id="uyanik-gozler">
+        <use href="#goz"/>
+        <use href="#goz" transform="scale(-1 1)"/>
+        <g fill="#fff">
+          <ellipse cx="49" cy="-19" rx="7" ry="6"/>
+          <ellipse cx="-67" cy="-19" rx="7" ry="6"/>
+          <circle cx="68" cy="0" r="2.8" opacity=".7"/>
+          <circle cx="-48" cy="0" r="2.8" opacity=".7"/>
+        </g>
+      </g>
+
+      <!-- nose and mouth -->
+      <path d="M-15 41C-9 37 9 37 15 41C17 47 11 55 6 60C3 63 -3 63 -6 60C-11 55 -17 47 -15 41Z" fill="#e8907e"/>
+      <path d="M-6 60C-3 63 3 63 6 60L0 53Z" fill="#c9685a"/>
+      <g fill="none" stroke="#5a2a10" stroke-width="2.6" stroke-linecap="round">
+        <path d="M0 63V73"/>
+        <path d="M0 73Q-8 81 -22 79"/>
+        <path d="M0 73Q8 81 22 79"/>
+      </g>
+      <g fill="#d9a066">
+        <circle cx="-26" cy="66" r="1.7"/><circle cx="-38" cy="71" r="1.7"/><circle cx="-29" cy="79" r="1.7"/>
+        <circle cx="26" cy="66" r="1.7"/><circle cx="38" cy="71" r="1.7"/><circle cx="29" cy="79" r="1.7"/>
+      </g>
+    </g>
+
+    <!-- contact: the sleeping cat's fur laps over the jaw that rests on it -->
+    <g id="temas-kurku">
+      <path d="M620 236C624 268 642 298 660 320C676 340 694 356 714 371L710 388C690 384 664 366 646 344C628 320 614 286 612 246Z" fill="#dd8535"/>
+      <path d="M620 236C624 268 642 298 660 320C676 340 694 356 714 371C695 361 677 346 660 327C640 304 625 272 620 236Z" fill="#f1ad66"/>
+    </g>
+
+    <g id="uyanik-biyiklar" transform="translate(756 238) rotate(8) scale(1.06)" fill="none" stroke="#fff4e2" stroke-width="1.8" stroke-linecap="round" opacity=".85">
+      <path d="M-42 68Q-88 60 -136 42"/>
+      <path d="M-44 75Q-92 77 -146 71"/>
+      <path d="M-42 82Q-86 95 -130 110"/>
+      <path d="M42 68Q88 60 136 42"/>
+      <path d="M44 75Q92 77 146 71"/>
+      <path d="M42 82Q86 95 130 110"/>
+    </g>
+
+    <rect x="1" y="1" width="1198" height="758" rx="35" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
+  </g>
+</svg>

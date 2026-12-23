@@ -1,0 +1,31 @@
+{
+  "_not": "TEST krokisi (uydurma, kucuk) — gercek salon degil. Sunucunun okudugu bicimdedir; onizlemenin salonu ev/salon/salon-kroki-cihazlar.ornek.json'dan cizilir, bu dosya yalniz o cizilemezse gosterilir. Koordinatlar cm; 'sistem' alani panele VERILMEZ (testi var).",
+  "oda": {"ad": "Salon", "uzun_kenar_cm": 400, "kisa_kenar_cm": 300},
+  "bolgeler": [
+    {"id": "tv_kosesi", "ad": "TV köşesi", "duvar": "sol",
+     "cihazlar": ["hue_iris", "tv_sol_lamba", "ps5", "tv", "tv_sag_lamba"]},
+    {"id": "klima_duvari", "ad": "Klima", "duvar": "ust",
+     "cihazlar": ["klima"]},
+    {"id": "ayna_rafi", "ad": "Ayna rafı", "duvar": "sag",
+     "cihazlar": ["ayna_lambasi"]},
+    {"id": "calisma", "ad": "Çalışma köşesi", "duvar": "alt",
+     "cihazlar": ["sari_lamba"]}
+  ],
+  "cihazlar": [
+    {"no": 1, "id": "hue_iris", "ad": "Iris", "tur": "isik", "x": 70, "y": 40,
+     "sistem": "test · 192.0.2.77"},
+    {"no": 2, "id": "tv_sol_lamba", "ad": "Sol lambader", "tur": "isik",
+     "x": 20, "y": 80, "sistem": "test · 192.0.2.78"},
+    {"no": 3, "id": "ps5", "ad": "PlayStation", "tur": "oyun", "x": 45, "y": 195},
+    {"no": 4, "id": "tv", "ad": "Televizyon", "tur": "tv", "x": 8, "y": 150},
+    {"no": 5, "id": "tv_sag_lamba", "ad": "Sağ lambader", "tur": "isik",
+     "x": 20, "y": 235},
+    {"no": 6, "id": "klima", "ad": "Klima", "tur": "klima", "x": 205, "y": 8},
+    {"no": 7, "id": "ayna_lambasi", "ad": "Ayna lambası", "tur": "isik",
+     "x": 385, "y": 140},
+    {"no": 8, "id": "sari_lamba", "ad": "Sarı lamba", "tur": "isik",
+     "x": 350, "y": 282},
+    {"no": 9, "id": "temizleyici_salon", "ad": "Hava temizleyici",
+     "tur": "temizleyici", "x": 300, "y": 45}
+  ]
+}

@@ -1,0 +1,22 @@
+# Calisirken olusan ya da kullaniciya ozel dosyalar — depoya girmez.
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Ses dugumu: cihaz adresi + API anahtari, ESPHome sirlari
+ses-dugumu/cihaz.json
+ses-dugumu/secrets.yaml
+ses-dugumu/home-assistant-voice-pe/
+
+# Silero VAD modeli (ayrica indirilir, bkz. ses/vad.py)
+ses/silero_vad.onnx
+
+# Uretilen ses onbellegi
+ses/onay_onbellek/
+
+# Sohbet hafizasi ve arsivi (evdeki konusmalar)
+sohbet/hafiza.md
+sohbet/arsiv/

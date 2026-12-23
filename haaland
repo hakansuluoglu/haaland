@@ -1,0 +1,55 @@
+#!/bin/sh
+# Haaland servisleri — tek kisa komut:
+#   ./haaland baslat | durdur | durum | yeniden | kayit   [ev|dinleyici]
+#   ./haaland demo     sahte cihazli panel onizlemesi (http://127.0.0.1:8780)
+# Asil is yazilim/arac/servis.py'de; anlatimi yazilim/README.md
+# ("Servisleri baslatma/durdurma") bolumunde. Kurulu bir Linux makinesinde
+# (kurulum/kur.sh) ayni komutlar systemd'ye yonlenir.
+# Yorumlayici: yazilim/.venv (Python 3.13+). O yoksa ve sistemdeki python3
+# 3.13+ ise onunla calisir ve bunu soyler (servis araci yalniz standart
+# kutuphane ister; ev sunucusu ve dinleyici paketleri ister).
+KOK=$(cd "$(dirname "$0")" && pwd) || exit 1
+PY="$KOK/yazilim/.venv/bin/python"
+
+surum_yeterli() { "$1" -c 'import sys; sys.exit(sys.version_info < (3, 13))' 2>/dev/null; }
+surumu() { "$1" --version 2>&1; }
+kurulum_yolu() {
+    {
+        echo "Sanal ortami kur (depo kokunden, Python 3.13 ya da daha yenisiyle):"
+        echo "    python3.13 -m venv yazilim/.venv"
+        echo "    yazilim/.venv/bin/python -m pip install -r requirements.txt"
+        echo "  python3.13 yerine 3.13+ olan herhangi bir yorumlayici olur. uv varsa:"
+        echo "    uv venv --python 3.14 yazilim/.venv"
+        echo "    uv pip install --python yazilim/.venv/bin/python -r requirements.txt"
+    } >&2
+}
+
+if [ -x "$PY" ]; then
+    if ! surum_yeterli "$PY"; then
+        echo "yazilim/.venv eski bir Python ile kurulmus ($(surumu "$PY")); Haaland 3.13 ya da daha yenisini ister." >&2
+        echo "Eskisini sil (rm -rf yazilim/.venv), sonra:" >&2
+        kurulum_yolu
+        exit 1
+    fi
+else
+    SISTEM=$(command -v python3 2>/dev/null)
+    if [ -z "$SISTEM" ] || ! surum_yeterli "$SISTEM"; then
+        echo "yazilim/.venv yok: Haaland'in sanal ortami bu kopyada kurulmamis." >&2
+        if [ -n "$SISTEM" ]; then
+            echo "(Sistemdeki python3 yedek olarak da kullanilamaz: $(surumu "$SISTEM"); 3.13 ya da daha yenisi gerekir.)" >&2
+        fi
+        kurulum_yolu
+        exit 1
+    fi
+    PY="$SISTEM"
+    case "${1:-}" in
+        demo|-h|--help|yardim) ;;
+        *)
+            echo "not: yazilim/.venv yok — sistemdeki python3 ($(surumu "$PY")) kullaniliyor;" \
+                "ev sunucusu ve dinleyici paketleri orada yoksa baslamaz. Sanal ortam:" \
+                "python3 -m venv yazilim/.venv && yazilim/.venv/bin/python -m pip install -r requirements.txt" >&2
+            ;;
+    esac
+fi
+cd "$KOK/yazilim" || exit 1
+exec "$PY" -m arac.servis "$@"
